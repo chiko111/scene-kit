@@ -1,5 +1,11 @@
 # @chiko111/scene-kit-core
 
+## 0.5.1
+
+### Patch Changes
+
+- c900024: Default texts are now in English: countdown unit labels (d/h/m/s) and ended text, editor widget defaults and scene templates, the native "Video not available" message, and doc comments.
+
 ## 0.5.0
 
 ### Minor Changes
