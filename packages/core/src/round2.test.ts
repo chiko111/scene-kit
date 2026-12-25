@@ -108,8 +108,8 @@ describe('slider section', () => {
 
 describe('widget mobile variants', () => {
   const terms = (title: string) => ({
-    type: 'terms', title, expandLabel: 'Още', collapseLabel: 'По-малко', previewBlocks: 1,
-    blocks: [{ kind: 'paragraph', level: 1, spans: [{ text: 'Виж ', bold: false }, { text: 'тук', bold: true, italic: true, action: { type: 'navigate', route: 'Promo', webPath: '/promo' } }] }],
+    type: 'terms', title, expandLabel: 'More', collapseLabel: 'Less', previewBlocks: 1,
+    blocks: [{ kind: 'paragraph', level: 1, spans: [{ text: 'See ', bold: false }, { text: 'here', bold: true, italic: true, action: { type: 'navigate', route: 'Promo', webPath: '/promo' } }] }],
     colors: { background: null, card: 'surface', text: 'white', accent: 'gold' },
   });
   const section = (mobileWidget: unknown) => ({ kind: 'widget', id: 'w', widget: terms('Desktop'), mobileWidget });
@@ -131,7 +131,7 @@ describe('widget mobile variants', () => {
 });
 
 describe('countdown', () => {
-  const labels = { days: 'д', hours: 'ч', minutes: 'м', seconds: 'с' };
+  const labels = { days: 'd', hours: 'h', minutes: 'm', seconds: 's' };
   it('counts to a wall-clock moment in the campaign zone', () => {
     const now = { dateKey: '2026-11-24', secondsOfDay: 12 * 3600 };
     expect(secondsUntil('2026-11-24', { hour: 20, minute: 0 }, now)).toBe(8 * 3600);
@@ -140,8 +140,8 @@ describe('countdown', () => {
   });
   it('formats with and without labels', () => {
     const s = 2 * 86400 + 3 * 3600 + 14 * 60 + 9;
-    expect(formatCountdownText(s, 'auto', labels)).toBe('2д 03ч 14м 09с');
-    expect(formatCountdownText(s, 'hms', labels)).toBe('51ч 14м 09с');
+    expect(formatCountdownText(s, 'auto', labels)).toBe('2d 03h 14m 09s');
+    expect(formatCountdownText(s, 'hms', labels)).toBe('51h 14m 09s');
     expect(formatCountdownText(3 * 3600, 'auto', { days: '', hours: '', minutes: '', seconds: '' })).toBe('03:00:00');
   });
 });

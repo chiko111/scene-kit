@@ -422,7 +422,7 @@ export const LottieNodeSchema = z.object({
   alt: z.string().max(200),
 });
 
-/** Time left until a wall-clock moment in the campaign's time zone, e.g. "2д 03:14:09". */
+/** Time left until a wall-clock moment in the campaign's time zone, e.g. "2d 03:14:09". */
 export const CountdownNodeSchema = z.object({
   ...baseNode,
   type: z.literal('countdown'),
@@ -431,14 +431,14 @@ export const CountdownNodeSchema = z.object({
   timeZone: TimeZoneSchema,
   /** dhms = always days · hms = hours can exceed 24 · auto = days only while > 0 */
   format: z.enum(['dhms', 'hms', 'auto']),
-  /** Unit labels, e.g. { days: 'д', … }; all empty = "02:03:14:09". */
+  /** Unit labels, e.g. { days: 'd', … }; all empty = "02:03:14:09". */
   labels: z.object({
     days: z.string().max(10),
     hours: z.string().max(10),
     minutes: z.string().max(10),
     seconds: z.string().max(10),
   }),
-  /** Shown after the end, e.g. "ПРОМОЦИЯТА ПРИКЛЮЧИ". */
+  /** Shown after the end, e.g. "PROMOTION ENDED". */
   endedText: z.string().max(80),
   color: ColorTokenSchema,
   font: FontKeySchema.optional(),

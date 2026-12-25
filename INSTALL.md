@@ -1,62 +1,62 @@
-# scene-kit — инсталиране и настройка
+# scene-kit — installation and setup
 
-Анимирани банери и блокове, които маркетингът подрежда в бекофиса, а приложението (React Native и web) ги показва без нов release.
+Animated banners and blocks that marketing arranges in the back office and the application (React Native and web) shows without a new release.
 
 ```
-Бекофис (редактор) ──save──▶ Backend (2 endpoint-а) ◀──load── Приложение (RN / web)
+Back office (editor) ──save──▶ Backend (2 endpoints) ◀──load── Application (RN / web)
 ```
 
 ---
 
-## 1. Какво трябва от Backend-а
+## 1. What is needed from the backend
 
-**Само два endpoint-а.** Backend-ът не валидира и не разбира съдържанието. Той пази JSON и го връща.
+**Only two endpoints.** The backend does not validate or understand the content. It stores JSON and returns it.
 
-| Endpoint | Какво прави | Защита |
+| Endpoint | What it does | Protection |
 |---|---|---|
-| `PUT /scenes/{id}` | записва тялото на заявката (JSON) под това `id` | **само за логнати в бекофиса** |
-| `GET /scenes/{id}` | връща записания JSON (или 404) | публичен |
+| `PUT /scenes/{id}` | stores the request body (JSON) under this `id` | **signed-in back-office users only** |
+| `GET /scenes/{id}` | returns the stored JSON (or 404) | public |
 
-- `id` е `A–Z a–z 0–9 _ -`, до 64 символа. Да се откаже всичко друго (защита от path traversal).
-- Препоръчително: `Cache-Control: max-age=60` на GET-а. Промените стигат до приложенията до 1 минута.
-- Грешка при запис: статус ≠ 2xx и по желание `{"error": "текст"}`, който редакторът показва.
+- `id` is `A–Z a–z 0–9 _ -`, up to 64 characters. Reject everything else (protection against path traversal).
+- Recommended: `Cache-Control: max-age=60` on the GET. Changes reach the applications within 1 minute.
+- Save error: a non-2xx status and optionally `{"error": "text"}`, which the editor shows.
 
-**По желание, трети endpoint за качване на снимки** от редактора:
-`POST /scene-assets` (multipart, поле `file`) → `{"url": "https://…"}`. Без него снимките се добавят с поставяне на URL от вашия CDN.
+**Optional third endpoint for uploading images** from the editor:
+`POST /scene-assets` (multipart, field `file`) → `{"url": "https://…"}`. Without it, images are added by pasting a URL from your CDN.
 
-> Ако backend-ът е Spring Boot и искате готов код с валидация, история на версиите и upload: `examples/spring-boot`.
+> If the backend is Spring Boot and you want ready code with validation, version history and upload: `examples/spring-boot`.
 
 ---
 
-## 2. Бекофис (React web)
+## 2. Back office (React web)
 
 ```bash
 npm i @chiko111/scene-kit-editor @chiko111/scene-kit-web @chiko111/scene-kit-core
 ```
 
-Изисква React 19.2+.
+Requires React 19.2+.
 
 ```tsx
-// sceneApi.ts — едно място с URL-ите
+// sceneApi.ts — one place for the URLs
 import { createSceneClient } from '@chiko111/scene-kit-core';
 
 export const sceneApi = createSceneClient({
   loadUrl: (id) => `https://api.example.com/scenes/${id}`,
   saveUrl: (id) => `https://api.example.com/scenes/${id}`,
-  uploadUrl: 'https://api.example.com/scene-assets', // по желание
-  headers: async () => ({ Authorization: `Bearer ${await getToken()}` }), // или credentials: 'include'
+  uploadUrl: 'https://api.example.com/scene-assets', // optional
+  headers: async () => ({ Authorization: `Bearer ${await getToken()}` }), // or credentials: 'include'
 });
 ```
 
 ```tsx
-// ScenePage.tsx — страница в бекофиса: /scenes/:id
+// ScenePage.tsx — back-office page: /scenes/:id
 import { Suspense, use } from 'react';
 import { SceneEditor } from '@chiko111/scene-kit-editor';
 import { sceneApi } from './sceneApi';
 import { palette, fonts, FONT } from './sceneTheme';
 
 function Editor({ id }: { id: string }) {
-  const existing = use(sceneApi.loadScene(id)); // null → нова празна сцена
+  const existing = use(sceneApi.loadScene(id)); // null → a new empty scene
   return (
     <div style={{ height: '100vh' }}>
       <SceneEditor
@@ -82,13 +82,13 @@ export function ScenePage({ id }: { id: string }) {
 }
 ```
 
-**Нова сцена:** в Properties, когато нищо не е избрано → поле **Scene id** → напр. `home_1` → **Save** (таб JSON).
+**New scene:** in Properties, when nothing is selected → the **Scene id** field → e.g. `home_1` → **Save** (JSON tab).
 
 ---
 
-## 3. Тема: цветове и шрифтове (общи за всички)
+## 3. Theme: colors and fonts (shared by everyone)
 
-Сцените не пазят hex цветове и имена на шрифтове, а **ключове**. Всяко приложение подава своите стойности, затова е най-добре да е един общ файл.
+Scenes do not store hex colors or font names, they store **keys**. Each application passes its own values, so it is best to keep them in one shared file.
 
 ```ts
 // sceneTheme.ts
@@ -111,49 +111,49 @@ export const palette: Palette = {
   black: Colors.black,
 };
 
-// ключ (пази се в сцената) → шрифт.
-// RN: името на bundle-натия шрифт. Web/бекофис: CSS font-family (заредена на страницата).
+// key (stored in the scene) → font.
+// RN: the name of the bundled font. Web/back office: CSS font-family (loaded on the page).
 export const fonts: FontMap = {
   heading: 'Montserrat-Bold',
   body: 'Inter-Regular',
 };
 
-export const FONT = 'Inter-Regular'; // шрифт по подразбиране
+export const FONT = 'Inter-Regular'; // default font
 ```
 
-Непознат ключ води до шрифта по подразбиране, без грешка.
+An unknown key falls back to the default font, without an error.
 
 ---
 
-## 4. React Native приложение
+## 4. React Native application
 
 ```bash
 npm i @chiko111/scene-kit-native @chiko111/scene-kit-core react-native-reanimated react-native-worklets expo-image
-npx install-expo-modules@latest   # само в bare проект без Expo modules
+npx install-expo-modules@latest   # only in a bare project without Expo modules
 cd ios && pod install
 ```
 
-- React Native 0.81+ с **New Architecture**.
-- `babel.config.js` → плъгин `'react-native-worklets/plugin'` (последен в списъка).
+- React Native 0.81+ with **New Architecture**.
+- `babel.config.js` → the `'react-native-worklets/plugin'` plugin (last in the list).
 
 ```tsx
 // SceneSlot.tsx
 import { use } from 'react';
 import { SceneView } from '@chiko111/scene-kit-native';
 import type { SceneAction } from '@chiko111/scene-kit-core';
-import { sceneApi } from './sceneApi'; // само loadUrl е нужен в приложението
+import { sceneApi } from './sceneApi'; // the application only needs loadUrl
 import { palette, fonts, FONT } from './sceneTheme';
 
 type Props = { id: string; active?: boolean; maxHeight?: number };
 
 export function SceneSlot({ id, active, maxHeight }: Props) {
   const scene = use(sceneApi.loadScene(id));
-  if (!scene) return null; // няма сцена / невалидна → мястото остава празно
+  if (!scene) return null; // no scene / invalid → the place stays empty
 
   const handleAction = (action: SceneAction) => {
     switch (action.type) {
       case 'navigate':
-        navigateTo(action.route, action.params); // вашата външна функция за навигация
+        navigateTo(action.route, action.params); // your external navigation function
         return;
       case 'openPromo':
         navigateTo('Promo', { id: action.promoId });
@@ -179,24 +179,24 @@ export function SceneSlot({ id, active, maxHeight }: Props) {
 ```
 
 ```tsx
-// На екрана: всеки слот помни своето id
+// On the screen: each slot remembers its own id
 <Suspense fallback={null}><SceneSlot id="home_1" /></Suspense>
 <Suspense fallback={null}><SceneSlot id="home_2" maxHeight={200} /></Suspense>
 ```
 
-Във FlatList подайте `active` от `onViewableItemsChanged`, за да спират анимациите извън екрана. При app background спират автоматично.
+In a FlatList, pass `active` from `onViewableItemsChanged` so that animations stop off screen. They stop automatically when the app goes to the background.
 
 ---
 
-## 5. Web приложение
+## 5. Web application
 
 ```bash
 npm i @chiko111/scene-kit-web @chiko111/scene-kit-core
 ```
 
-Същото като RN, само `import { SceneView } from '@chiko111/scene-kit-web'`. Анимациите спират автоматично извън екрана.
+The same as RN, only `import { SceneView } from '@chiko111/scene-kit-web'`. Animations stop automatically off screen.
 
-**Бутони на web:** ако в бекофиса е попълнен *Web path*, ползвайте него директно, иначе превеждайте екрана към URL:
+**Buttons on web:** if *Web path* is filled in in the back office, use it directly, otherwise translate the screen to a URL:
 
 ```ts
 const ROUTE_TO_PATH: Record<string, string> = { Home: '/', Casino: '/casino', Sport: '/sport', Promotions: '/promotions' };
@@ -205,7 +205,7 @@ const handleAction = (action: SceneAction) => {
   switch (action.type) {
     case 'navigate': {
       const path = action.webPath ?? ROUTE_TO_PATH[action.route];
-      if (path) router.push(path); // или window.location.assign(path)
+      if (path) router.push(path); // or window.location.assign(path)
       return;
     }
     case 'openPromo':
@@ -218,68 +218,68 @@ const handleAction = (action: SceneAction) => {
 };
 ```
 
-`webPath` винаги е относителен път в собствения ви сайт (`/…`). Външни `https://` адреси, `//друг-сайт` и `javascript:` се отхвърлят още при запис и при зареждане.
+`webPath` is always a relative path within your own site (`/…`). External `https://` addresses, `//other-site` and `javascript:` are rejected both on save and on load.
 
 ---
 
-## 6. Размер на сцената
+## 6. Scene size
 
-| Prop | Резултат |
+| Prop | Result |
 |---|---|
-| *(нищо)* | цялата ширина на слота, височина по пропорцията |
-| `maxWidth={600}` | не по-широка от 600, центрирана |
-| `maxHeight={180}` | не по-висока от 180, ширината се намалява пропорционално |
-| `fit="contain"` | вписва се в слот с фиксирани ширина и височина |
+| *(none)* | the full width of the slot, height by aspect ratio |
+| `maxWidth={600}` | no wider than 600, centred |
+| `maxHeight={180}` | no taller than 180, the width shrinks proportionally |
+| `fit="contain"` | fits inside a slot with a fixed width and height |
 
-Сцената никога не се изкривява. Форматът ѝ (16:9, 1:1…) се избира в бекофиса и трябва да пасва на слота.
-
----
-
-## 7. Какво може редакторът
-
-- **Слоеве:** снимка (вкл. анимирано WebP/GIF), текст (шрифт, размер, тегло, цвят, подравняване), бутон, форма.
-- **Ефекти** (всички с избор на цветове, между които се редуват):
-  - Pulse: пулсира;
-  - Pulsing outline: вълна около елемента;
-  - Glow: сияние, преливащо между цветовете (при текст свети около буквите);
-  - Blinking edge: рамката мига или прелива между цветовете;
-  - Running border light: светлини обикалят рамката, по една на цвят;
-  - Glow по контура (за снимки): отметка "Follow image outline". Сиянието следва формата на прозрачна PNG/WebP (напр. изрязан човек), без квадрат;
-  - Blur (за снимки): "Focus in" (размазано → ясно при показване), "Sharp ↔ blurred" (цикъл) или постоянно размазано;
-  - Float: плава нагоре-надолу;
-  - Fade in: плавно появяване.
-- **Сянка** с цвят, бутони с позволени действия, undo/redo, import/export на JSON.
-
-Всички анимации са само с opacity/transform (не натоварват), спират извън екрана и уважават "Reduce motion" на устройството.
-
-Всеки ефект изглежда еднакво на web, iOS и Android. Ефекти, които не могат да се направят еднакво (blur на текст/бутони, "матово стъкло" зад елемент), съзнателно не са включени.
+A scene is never distorted. Its format (16:9, 1:1…) is chosen in the back office and should match the slot.
 
 ---
 
-## 7.1 Защо е по-леко от WebView с HTML анимации
+## 7. What the editor can do
 
-| | WebView с HTML | scene-kit |
+- **Layers:** image (incl. animated WebP/GIF), text (font, size, weight, color, alignment), button, shape.
+- **Effects** (all let you pick the colors to alternate between):
+  - Pulse: the element pulses;
+  - Pulsing outline: a wave around the element;
+  - Glow: a glow that blends between the colors (on text it shines around the letters);
+  - Blinking edge: the border blinks or blends between the colors;
+  - Running border light: lights run around the border, one per color;
+  - Contour glow (for images): the "Follow image outline" checkbox. The glow follows the shape of a transparent PNG/WebP (e.g. a cut-out person), with no rectangle;
+  - Blur (for images): "Focus in" (blurred → sharp on appearance), "Sharp ↔ blurred" (loop) or permanently blurred;
+  - Float: floats up and down;
+  - Fade in: smooth appearance.
+- **Shadow** with a color, buttons with allowed actions, undo/redo, JSON import/export.
+
+All animations use only opacity/transform (they are light), stop off screen and respect the device's "Reduce motion" setting.
+
+Every effect looks the same on web, iOS and Android. Effects that cannot be made to look the same (blur on text/buttons, "frosted glass" behind an element) are deliberately not included.
+
+---
+
+## 7.1 Why it is lighter than a WebView with HTML animations
+
+| | WebView with HTML | scene-kit |
 |---|---|---|
-| Какво се стартира | цял браузърен engine за всеки WebView (отделен renderer процес, JS engine, layout, compositor) | обикновени native View/Image/Text, като всеки друг екран в приложението |
-| Памет | десетки MB за всеки WebView още преди съдържанието | няколко View-та на сцена; снимките са кеширани от expo-image |
-| Къде вървят анимациите | в JS/рендера на браузъра в WebView-то | на UI нишката (Reanimated), без да минават през JS |
-| Извън екрана / във фон | продължават, освен ако не ги спрете ръчно | спират автоматично |
-| Стартиране | зареждане на HTML, CSS и JS при всяко показване | JSON от няколко KB, кеширан |
+| What gets started | a whole browser engine for every WebView (separate renderer process, JS engine, layout, compositor) | ordinary native View/Image/Text, like any other screen in the application |
+| Memory | tens of MB for every WebView even before the content | a few Views per scene; images are cached by expo-image |
+| Where animations run | in the browser's JS/rendering inside the WebView | on the UI thread (Reanimated), without going through JS |
+| Off screen / in the background | keep running unless you stop them yourself | stop automatically |
+| Startup | loads HTML, CSS and JS on every display | a few KB of JSON, cached |
 
-**Къде все пак има цена:**
-- **Анимирани WebP/GIF** се декодират кадър по кадър. Glow по контура и Blur правят копие на снимката, така че анимирана снимка с тези ефекти се декодира 2–5 пъти. За една–две такива на екран е напълно ок. Десет едновременно на един екран не е добра идея. Статичните снимки (PNG/WebP) почти не струват нищо допълнително.
-- **Glow с много цветове** = по едно копие на слой за всеки цвят (до 4). Анимира се само opacity, така че е евтино, но 4 цвята е по-тежко от 1.
+**Where there is still a cost:**
+- **Animated WebP/GIF** are decoded frame by frame. Contour glow and Blur make a copy of the image, so an animated image with these effects is decoded 2–5 times. One or two of these per screen is perfectly fine. Ten at once on one screen is not a good idea. Static images (PNG/WebP) cost almost nothing extra.
+- **Glow with many colors** = one copy of the layer per color (up to 4). Only opacity is animated, so it is cheap, but 4 colors are heavier than 1.
 
-Дори с всички ефекти включени, сцената остава няколко десетки native View-та, а не браузър. Ако искате числа за вашите устройства, сравнете паметта и FPS в release build на същия екран с 3 WebView-та и с 3 сцени.
+Even with all effects on, a scene stays a few dozen native Views, not a browser. If you want numbers for your devices, compare memory and FPS in a release build of the same screen with 3 WebViews and with 3 scenes.
 
 ---
 
-## 8. Обновяване
+## 8. Updating
 
-Всички `@chiko111/scene-kit-*` пакети са с **една и съща версия**. Обновявайте ги заедно навсякъде:
+All `@chiko111/scene-kit-*` packages have **one and the same version**. Update them together everywhere:
 
 ```bash
-npm i @chiko111/scene-kit-core@latest @chiko111/scene-kit-native@latest   # и т.н.
+npm i @chiko111/scene-kit-core@latest @chiko111/scene-kit-native@latest   # etc.
 ```
 
-Нови полета в сцените са винаги по желание. Стари приложения показват новите сцени без непознатите ефекти, вместо да се чупят.
+New fields in scenes are always optional. Old applications show new scenes without the unknown effects instead of breaking.

@@ -145,7 +145,7 @@ function DrawPlayer({ url }: { url: string }) {
   if (failed) {
     return (
       <View style={styles.center}>
-        <Text style={styles.failed}>Видеото не е налично</Text>
+        <Text style={styles.failed}>Video not available</Text>
       </View>
     );
   }

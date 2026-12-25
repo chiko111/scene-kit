@@ -179,7 +179,7 @@ export function secondsUntil(endDate: string, endTime: TimeOfDay, now: ZonedNow)
 export type CountdownLabels = { days: string; hours: string; minutes: string; seconds: string };
 
 /**
- * "2д 03ч 14м 09с" with labels, "02:03:14:09" without.
+ * "2d 03h 14m 09s" with labels, "02:03:14:09" without.
  * dhms = always days · hms = hours may exceed 24 · auto = days only while > 0.
  */
 export function formatCountdownText(seconds: number, format: 'dhms' | 'hms' | 'auto', labels: CountdownLabels): string {

@@ -98,11 +98,11 @@ describe('presets', () => {
 
   it('saves a preset from a layer and sanitizes stored data', () => {
     const node = { ...createTextNode(new Set()), effects: [createEffect('splitText')] };
-    const preset = presetFromNode(node, '  Мой  ');
-    expect(preset?.name).toBe('Мой');
+    const preset = presetFromNode(node, '  Mine  ');
+    expect(preset?.name).toBe('Mine');
     expect(presetFromNode({ ...node, effects: [] }, 'x')).toBeNull();
     const stored = sanitizePresets([preset, { id: 'bad', name: 'x', effects: [{ type: 'explode' }] }, 'junk', { id: 1 }]);
-    expect(stored.map((p) => p.name)).toEqual(['Мой']);
+    expect(stored.map((p) => p.name)).toEqual(['Mine']);
     expect(sanitizePresets('nope')).toEqual([]);
   });
 });
@@ -223,13 +223,13 @@ describe('widget mobile variants', () => {
 
 describe('terms text: italic, links, nesting', () => {
   it('parses italic, bold+italic, links and escapes', () => {
-    expect(parseInline('a *b* ***c*** \\*d [виж тук](Promo /ingame/promo-landing/x) e')).toEqual([
+    expect(parseInline('a *b* ***c*** \\*d [see here](Promo /ingame/promo-landing/x) e')).toEqual([
       { text: 'a ', bold: false },
       { text: 'b', bold: false, italic: true },
       { text: ' ', bold: false },
       { text: 'c', bold: true, italic: true },
       { text: ' *d ', bold: false },
-      { text: 'виж тук', bold: false, action: { type: 'navigate', route: 'Promo', webPath: '/ingame/promo-landing/x' } },
+      { text: 'see here', bold: false, action: { type: 'navigate', route: 'Promo', webPath: '/ingame/promo-landing/x' } },
       { text: ' e', bold: false },
     ]);
   });
@@ -240,7 +240,7 @@ describe('terms text: italic, links, nesting', () => {
   });
 
   it('reads indentation as nesting level', () => {
-    const blocks = textToTerms('1. Първо\n  - под точка\n    1. по-дълбоко\n2. Второ');
+    const blocks = textToTerms('1. First\n  - sub item\n    1. deeper\n2. Second');
     expect(blocks.map((b) => [b.kind, b.level ?? 0])).toEqual([
       ['numbered', 0],
       ['bullet', 1],
@@ -251,13 +251,13 @@ describe('terms text: italic, links, nesting', () => {
 
   it('round-trips text with every feature, and every block validates', () => {
     const text = [
-      '# Правила',
-      '1. **Срок:** до *30.11* – виж [условията](Terms /promo/terms)',
-      '  - вложена ***точка*** със \\*звезда',
-      '    1. дълбоко',
-      '    2. дълбоко 2',
-      '2. Второ [линк](Casino)',
-      'абзац',
+      '# Rules',
+      '1. **Ends:** on *30.11* – see [the terms](Terms /promo/terms)',
+      '  - nested ***item*** with \\*star',
+      '    1. deep',
+      '    2. deep 2',
+      '2. Second [link](Casino)',
+      'paragraph',
     ].join('\n');
     const blocks = textToTerms(text);
     expect(termsToText(blocks)).toBe(text);
@@ -265,7 +265,7 @@ describe('terms text: italic, links, nesting', () => {
   });
 
   it('keeps the old bold-only format identical', () => {
-    const text = '# Заглавие\n1. **Срок:** до 30.11\n2. Второ\n- точка\nабзац';
+    const text = '# Heading\n1. **Ends:** on 30.11\n2. Second\n- item\nparagraph';
     expect(termsToText(textToTerms(text))).toBe(text);
   });
 });

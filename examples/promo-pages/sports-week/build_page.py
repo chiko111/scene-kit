@@ -43,12 +43,12 @@ def nav(route, path, params=None):
 
 
 CARDS = [
-    ('card1-boosted-odds', 'left', 'Повишени коефициенти на топ мачовете', nav('Sport', '/sport/boosted-odds'), 'slideRight'),
-    ('card2-free-bet', 'right', 'Безплатен залог 10 € за нов клиент', nav('Promo', '/promotions/free-bet', {'slug': 'free-bet'}), 'slideLeft'),
-    ('card3-accumulator', 'left', 'Акумулатор бонус до +50% за комбинирани залози', nav('Sport', '/sport/accumulator'), 'zoomIn'),
-    ('card4-cashback', 'right', 'Кешбек до 20% при губещ залог', nav('Promo', '/promotions/cashback', {'slug': 'cashback'}), 'slideLeft'),
-    ('card5-champions-league', 'left', 'Шампионска лига – специални пазари', nav('Sport', '/sport/champions-league'), 'bounceIn'),
-    ('card6-live-bonus', 'right', 'Лайв бонус всяка вечер', nav('Sport', '/sport/live'), 'slideLeft'),
+    ('card1-boosted-odds', 'left', 'Boosted odds on top matches', nav('Sport', '/sport/boosted-odds'), 'slideRight'),
+    ('card2-free-bet', 'right', '€10 free bet for new customers', nav('Promo', '/promotions/free-bet', {'slug': 'free-bet'}), 'slideLeft'),
+    ('card3-accumulator', 'left', 'Accumulator bonus up to +50% on combo bets', nav('Sport', '/sport/accumulator'), 'zoomIn'),
+    ('card4-cashback', 'right', 'Up to 20% cashback on losing bets', nav('Promo', '/promotions/cashback', {'slug': 'cashback'}), 'slideLeft'),
+    ('card5-champions-league', 'left', 'Champions League – special markets', nav('Sport', '/sport/champions-league'), 'bounceIn'),
+    ('card6-live-bonus', 'right', 'Live bonus every evening', nav('Sport', '/sport/live'), 'slideLeft'),
 ]
 
 
@@ -61,10 +61,10 @@ def scene(mobile):
     nodes.append(bg)
 
     hw = 92 if mobile else 68
-    header, hh = img('header', 'СПОРТНА СЕДМИЦА', 'header-mob' if mobile else 'header-desk', 50 - hw / 2,
+    header, hh = img('header', 'SPORTS WEEK', 'header-mob' if mobile else 'header-desk', 50 - hw / 2,
                      2.2 if mobile else 3.0, hw, aspect,
                      effects=[{'type': 'enter', 'preset': 'fadeDown', 'delayMs': 0, 'durationMs': 900}],
-                     alt='Спортна седмица – оферти всеки ден', hov=hover(px_per_u))
+                     alt='Sports Week – offers every day', hov=hover(px_per_u))
     nodes.append(header)
 
     y = (2.2 if mobile else 3.0) + hh + (2.0 if mobile else 2.2)
@@ -107,7 +107,7 @@ def scene(mobile):
             y += gap
 
     py = max(y + 1.5, p_top)
-    pod, _ = img('podium', 'Podium', 'podium', 50 - pw / 2, py, pw, aspect, alt='Футболна топка на подиум',
+    pod, _ = img('podium', 'Podium', 'podium', 50 - pw / 2, py, pw, aspect, alt='Football on a podium',
                  effects=[{'type': 'timeline', 'delayMs': 600, 'repeat': 'none', 'keyframes': [
                      {'atMs': 0, 'opacity': 0, 'x': 0, 'y': 3, 'scale': 0.8, 'rotate': 0, 'easing': 'linear'},
                      {'atMs': 650, 'opacity': 1, 'x': 0, 'y': -0.5, 'scale': 1.05, 'rotate': 0, 'easing': 'easeOut'},
@@ -117,7 +117,7 @@ def scene(mobile):
     if end > 99.5:
         raise SystemExit(f'{"mobile" if mobile else "desktop"} layout overflows: ends at {end:.1f}%')
     return {'version': 1, 'id': f'sports_week_{"m" if mobile else "d"}',
-            'name': f'Спортна седмица – {"mobile" if mobile else "desktop"}', 'aspectRatio': round(aspect, 6),
+            'name': f'Sports Week – {"mobile" if mobile else "desktop"}', 'aspectRatio': round(aspect, 6),
             'background': 'background', 'nodes': nodes}, end
 
 
@@ -126,31 +126,31 @@ def b(text, bold=False):
 
 
 TERMS = [
-    ('numbered', [b('Кампанията „'), b('СПОРТНА СЕДМИЦА', True), b('“ е активна от 01.12.2026 г. 00:00 ч. до 07.12.2026 г. 23:59 ч.')]),
-    ('numbered', [b('В кампанията могат да участват само регистрирани и верифицирани потребители на inbet.com, навършили '), b('18 години', True), b('.')]),
-    ('numbered', [b('Всяка оферта от кампанията може да бъде използвана веднъж на потребител, освен ако не е посочено друго.')]),
-    ('numbered', [b('Повишените коефициенти важат само за избрани събития, обозначени в секция „Спорт“.')]),
-    ('numbered', [b('Безплатният залог от '), b('10 €', True), b(' се начислява на нови клиенти след първи депозит от минимум 10 €.')]),
-    ('numbered', [b('Акумулатор бонусът важи за комбинирани залози с минимум 3 селекции с коефициент от 1.30 или по-висок.')]),
-    ('numbered', [b('Максималният акумулатор бонус е '), b('500 €', True), b(' на залог.')]),
-    ('numbered', [b('Кешбекът се изчислява върху нетната загуба от сингъл залози за периода и се изплаща до 48 часа след края на кампанията.')]),
-    ('numbered', [b('Бонус средствата подлежат на изискване за превъртане '), b('x5', True), b(' с минимален коефициент 1.50 в рамките на 7 дни.')]),
-    ('numbered', [b('Лайв бонусът е валиден за залози на живо, направени между 18:00 ч. и 23:59 ч.')]),
-    ('numbered', [b('Организаторът си запазва правото да променя или прекратява кампанията по всяко време.')]),
-    ('paragraph', [b('18+ | Залагайте отговорно. Хазартът може да доведе до пристрастяване.', True)]),
+    ('numbered', [b('The “'), b('SPORTS WEEK', True), b('” campaign runs from 01.12.2026 00:00 to 07.12.2026 23:59.')]),
+    ('numbered', [b('Only registered and verified inbet.com users aged '), b('18 or over', True), b(' may take part in the campaign.')]),
+    ('numbered', [b('Each campaign offer can be used once per user, unless stated otherwise.')]),
+    ('numbered', [b('Boosted odds apply only to selected events marked in the “Sports” section.')]),
+    ('numbered', [b('The '), b('€10', True), b(' free bet is credited to new customers after a first deposit of at least €10.')]),
+    ('numbered', [b('The accumulator bonus applies to combo bets with at least 3 selections at odds of 1.30 or higher.')]),
+    ('numbered', [b('The maximum accumulator bonus is '), b('€500', True), b(' per bet.')]),
+    ('numbered', [b('Cashback is calculated on the net loss from single bets during the period and is paid within 48 hours after the campaign ends.')]),
+    ('numbered', [b('Bonus funds are subject to a wagering requirement of '), b('x5', True), b(' at minimum odds of 1.50 within 7 days.')]),
+    ('numbered', [b('The live bonus is valid for live bets placed between 18:00 and 23:59.')]),
+    ('numbered', [b('The organiser reserves the right to change or end the campaign at any time.')]),
+    ('paragraph', [b('18+ | Bet responsibly. Gambling can be addictive.', True)]),
 ]
 
 
 def page():
     desk, dend = scene(False)
     mob, mend = scene(True)
-    terms = {'type': 'terms', 'title': 'ПРАВИЛА И УСЛОВИЯ:', 'expandLabel': 'ПОКАЖИ ПЪЛНИ ПРАВИЛА И УСЛОВИЯ',
-             'collapseLabel': 'СКРИЙ ПРАВИЛА И УСЛОВИЯ', 'previewBlocks': 3,
+    terms = {'type': 'terms', 'title': 'TERMS AND CONDITIONS:', 'expandLabel': 'SHOW FULL TERMS AND CONDITIONS',
+             'collapseLabel': 'HIDE TERMS AND CONDITIONS', 'previewBlocks': 3,
              'blocks': [{'kind': k, 'spans': s} for k, s in TERMS],
              'colors': {'background': 'background', 'card': 'surface', 'text': 'onSurface', 'accent': 'primary'},
              'font': 'heading'}
     print(f'desktop layout ends at {dend:.1f}%, mobile at {mend:.1f}%')
-    return {'version': 1, 'id': 'sports-week', 'name': 'Спортна седмица – inbet', 'background': 'background',
+    return {'version': 1, 'id': 'sports-week', 'name': 'Sports Week – inbet', 'background': 'background',
             'mobileBreakpoint': 600, 'maxWidth': 1920,
             'sections': [
                 {'kind': 'scene', 'id': 'path', 'scene': desk, 'mobileScene': mob},

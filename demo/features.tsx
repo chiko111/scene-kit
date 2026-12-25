@@ -67,22 +67,22 @@ const slide2 = scene('slide_inbet', [
 /* ── slide 3: countdown + lottie + split text ── */
 const slide3 = scene('slide_countdown', [
   img('s3_bg', `${WB}/desktop/hero-bg.jpg`, f(0, 0, 100, 116), [{ type: 'kenBurns', fromScale: 1.1, toScale: 1, fromX: 2, fromY: 0, toX: 0, toY: 0, durationMs: 7000, mode: 'once' }], { fit: 'cover' } as never),
-  text('s3_title', 'Промоцията приключва след', f(10, 14, 80, 14), 5.2, [{ type: 'splitText', by: 'char', preset: 'fadeUp', staggerMs: 35, delayMs: 100, durationMs: 500 }]),
+  text('s3_title', 'Promotion ends in', f(10, 14, 80, 14), 5.2, [{ type: 'splitText', by: 'char', preset: 'fadeUp', staggerMs: 35, delayMs: 100, durationMs: 500 }]),
   node({
     id: 's3_cd', type: 'countdown', endDate: '2026-11-30', endTime: { hour: 23, minute: 59 }, timeZone: 'Europe/Sofia', format: 'auto',
-    labels: { days: 'д', hours: 'ч', minutes: 'м', seconds: 'с' }, endedText: 'ПРОМОЦИЯТА ПРИКЛЮЧИ', color: 'gold', fontSize: 9, weight: '800', align: 'center',
+    labels: { days: 'd', hours: 'h', minutes: 'm', seconds: 's' }, endedText: 'PROMOTION ENDED', color: 'gold', fontSize: 9, weight: '800', align: 'center',
     frame: f(5, 36, 90, 22), effects: [timeline([kf(0, { opacity: 0, scale: 1.6 }), kf(700, { easing: 'easeOut' })], 900)],
   } as never),
-  node({ id: 's3_lottie_l', type: 'lottie', uri: `${ORIGIN}/sparkle.json`, loop: true, speed: 1, alt: 'Искри', frame: f(4, 58, 18, 32) } as never),
-  node({ id: 's3_lottie_r', type: 'lottie', uri: `${ORIGIN}/sparkle.json`, loop: true, speed: 1.6, alt: 'Искри', frame: f(78, 58, 18, 32) } as never),
-  text('s3_words', 'Всеки ден един печеливш', f(20, 66, 60, 14), 4, [{ type: 'splitText', by: 'word', preset: 'zoomIn', staggerMs: 180, delayMs: 1400, durationMs: 600 }], 'onSurface'),
+  node({ id: 's3_lottie_l', type: 'lottie', uri: `${ORIGIN}/sparkle.json`, loop: true, speed: 1, alt: 'Sparkles', frame: f(4, 58, 18, 32) } as never),
+  node({ id: 's3_lottie_r', type: 'lottie', uri: `${ORIGIN}/sparkle.json`, loop: true, speed: 1.6, alt: 'Sparkles', frame: f(78, 58, 18, 32) } as never),
+  text('s3_words', 'One winner every day', f(20, 66, 60, 14), 4, [{ type: 'splitText', by: 'word', preset: 'zoomIn', staggerMs: 180, delayMs: 1400, durationMs: 600 }], 'onSurface'),
 ]);
 
 /* ── trigger demo: tap the gift → prize appears (show + play) ── */
 const triggers = scene('triggers', [
-  text('tg_hint', 'Докосни подаръка', f(10, 6, 80, 12), 4.4, [{ type: 'enter', preset: 'fadeDown', delayMs: 0, durationMs: 600 }]),
+  text('tg_hint', 'Tap the gift', f(10, 6, 80, 12), 4.4, [{ type: 'enter', preset: 'fadeDown', delayMs: 0, durationMs: 600 }]),
   img('gift', `${IB}/5-bg-desk.png`, f(22, 22, 56, 40), [{ type: 'pulse', scale: 1.05, durationMs: 800 }], {
-    alt: 'Подарък',
+    alt: 'Gift',
     triggers: [
       { do: 'show', target: 'prize' },
       { do: 'play', target: 'prize' },
@@ -97,7 +97,7 @@ const parallax = scene('parallax', [
   img('px_bg', `${WB}/desktop/hero-bg.jpg`, f(0, -10, 100, 130), [{ type: 'parallax', depth: 0.6 }], { fit: 'cover' } as never),
   img('px_confetti', `${WB}/desktop/hero-confetti.png`, f(0, 0, 100, 75), [{ type: 'parallax', depth: -0.8 }]),
   img('px_cake', `${WB}/desktop/hero-cake.png`, f(28, 8, 44, 70), [{ type: 'parallax', depth: 0.25 }]),
-  text('px_text', 'Паралакс при скрол', f(10, 82, 80, 12), 4.6, [{ type: 'parallax', depth: -0.3 }]),
+  text('px_text', 'Parallax on scroll', f(10, 82, 80, 12), 4.6, [{ type: 'parallax', depth: -0.3 }]),
 ], 1.6);
 
 /* ── widgets with round-2 fields ── */
@@ -121,13 +121,13 @@ sections.push({
   kind: 'widget',
   id: 'terms',
   widget: {
-    type: 'terms', title: 'ПРАВИЛА И УСЛОВИЯ:', expandLabel: 'ПОКАЖИ ВСИЧКИ', collapseLabel: 'СКРИЙ', previewBlocks: 4,
+    type: 'terms', title: 'TERMS AND CONDITIONS:', expandLabel: 'SHOW ALL', collapseLabel: 'HIDE', previewBlocks: 4,
     blocks: [
-      { kind: 'numbered', spans: [{ text: 'Кампанията е валидна от ', bold: false }, { text: '09.11.2026', bold: true }, { text: ' до 30.11.2026.', bold: false }] },
-      { kind: 'numbered', spans: [{ text: 'Участват само ', bold: false }, { text: 'верифицирани', bold: false, italic: true }, { text: ' играчи.', bold: false }] },
-      { kind: 'bullet', level: 1, spans: [{ text: 'Вложено ниво (level 1)', bold: false }] },
-      { kind: 'paragraph', spans: [{ text: 'Пълните правила: ', bold: false }, { text: 'виж тук', bold: true, action: { type: 'navigate', route: 'Promo', webPath: '/promotions/rules' } }] },
-      { kind: 'paragraph', spans: [{ text: 'Скрит текст след разгъване.', bold: false }] },
+      { kind: 'numbered', spans: [{ text: 'The campaign is valid from ', bold: false }, { text: '09.11.2026', bold: true }, { text: ' to 30.11.2026.', bold: false }] },
+      { kind: 'numbered', spans: [{ text: 'Only ', bold: false }, { text: 'verified', bold: false, italic: true }, { text: ' players take part.', bold: false }] },
+      { kind: 'bullet', level: 1, spans: [{ text: 'Nested item (level 1)', bold: false }] },
+      { kind: 'paragraph', spans: [{ text: 'Full rules: ', bold: false }, { text: 'see here', bold: true, action: { type: 'navigate', route: 'Promo', webPath: '/promotions/rules' } }] },
+      { kind: 'paragraph', spans: [{ text: 'Hidden text shown after expanding.', bold: false }] },
     ],
     colors: { background: null, card: 'surface', text: 'white', accent: 'gold' },
   },

@@ -551,7 +551,7 @@ export function WidgetForm({
             value={(value as { day: number; label: string }[]).map((d) => `${d.day}=${d.label}`).join('\n')}
             parse={parseSpecialDays}
             rows={3}
-            hint="e.g. 30=РОЖДЕН ДЕН"
+            hint="e.g. 30=BIRTHDAY"
             session={session}
             onChange={(v) => set(f.path, v)}
           />

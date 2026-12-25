@@ -1,4 +1,4 @@
-# Спортна седмица (inbet style) – generated page + artwork
+# Sports Week (inbet style) – generated page + artwork
 
 New promo page in the style of the inbet path landing page, with artwork generated in code.
 
@@ -12,6 +12,7 @@ Output images: `~/Downloads/promo-builder-poc/data/assets/sports-week/*.webp` (s
 The page JSON references the production CDN path `https://ibbgcdn.kubdev.com/common-content/landing-pages/container/sports-week/<file>.webp` – upload the files there for production.
 
 ## Page
+- The page text (alt texts, names, terms) is in English; the artwork images still contain Bulgarian text.
 - Background, header (fade-down entrance + hover), 6 cards in an alternating path (varied entrances, staggered float/wiggle loops, inbet hover: scale 1.07 / lift 8px / brightness 1.15 / cyan glow 20px), chevrons between cards (fade in, float, parallax 0.2), podium with a football (timeline pop 0.8 → 1.05 → 1).
 - Card actions: `Sport /sport/boosted-odds`, `Promo /promotions/free-bet`, `Sport /sport/accumulator`, `Promo /promotions/cashback`, `Sport /sport/champions-league`, `Sport /sport/live` – the app/site must map these routes.
 - Terms widget with 12 rules.

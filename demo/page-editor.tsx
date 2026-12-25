@@ -50,7 +50,7 @@ function initialPage(): Page {
     maxWidth: 1400,
     sections: [
       { kind: 'scene', id: 'sec_hero', scene: hero, mobileScene: null },
-      { kind: 'widget', id: 'sec_calendar', widget: { ...createWidget('calendar'), title: 'Ноември', month: '2026-11', firstDay: 9, lastDay: 30, specialDays: [{ day: 30, label: 'РОЖДЕН ДЕН' }] } },
+      { kind: 'widget', id: 'sec_calendar', widget: { ...createWidget('calendar'), title: 'November', month: '2026-11', firstDay: 9, lastDay: 30, specialDays: [{ day: 30, label: 'BIRTHDAY' }] } },
       { kind: 'widget', id: 'sec_terms', widget: createWidget('terms') },
     ],
   };

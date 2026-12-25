@@ -96,9 +96,9 @@ describe('countdown layer', () => {
     // now = 2026-11-24 12:00 Sofia; end 2026-11-26 15:30 → 2d 3h 30m
     const cd = { ...createCountdownNode('2026-11-26', 'Europe/Sofia', new Set()), id: 'cd', endTime: { hour: 15, minute: 30 } };
     const html = render([{ kind: 'scene', id: 's', scene: sceneOf('s', [cd]), mobileScene: null }]);
-    expect(html).toContain('2д 03ч 30м 00с');
+    expect(html).toContain('2d 03h 30m 00s');
     const ended = { ...cd, endDate: '2026-11-01' };
-    expect(render([{ kind: 'scene', id: 's', scene: sceneOf('s', [ended]), mobileScene: null }])).toContain('ПРОМОЦИЯТА ПРИКЛЮЧИ');
+    expect(render([{ kind: 'scene', id: 's', scene: sceneOf('s', [ended]), mobileScene: null }])).toContain('PROMOTION ENDED');
   });
 });
 
@@ -115,7 +115,7 @@ describe('triggers', () => {
 describe('split text + ken burns + parallax', () => {
   it('splits characters per word and waits for the scene to enter', () => {
     const text = {
-      ...base, id: 't', name: 't', type: 'text', text: 'Нов ден', color: 'white', fontSize: 5, weight: '800', align: 'center',
+      ...base, id: 't', name: 't', type: 'text', text: 'New day', color: 'white', fontSize: 5, weight: '800', align: 'center',
       effects: [createEffect('splitText')],
     } as SceneNode;
     const html = render([{ kind: 'scene', id: 's', scene: sceneOf('s', [text]), mobileScene: null }]);
@@ -134,14 +134,14 @@ describe('split text + ken burns + parallax', () => {
 
 describe('widgets round 2', () => {
   const terms = (title: string) => ({
-    type: 'terms', title, expandLabel: 'Още', collapseLabel: 'По-малко', previewBlocks: 5,
-    blocks: [{ kind: 'paragraph', level: 1, spans: [{ text: 'Виж ', bold: false }, { text: 'тук', bold: true, italic: true, action: { type: 'navigate', route: 'Promo', webPath: '/promo' } }] }],
+    type: 'terms', title, expandLabel: 'More', collapseLabel: 'Less', previewBlocks: 5,
+    blocks: [{ kind: 'paragraph', level: 1, spans: [{ text: 'See ', bold: false }, { text: 'here', bold: true, italic: true, action: { type: 'navigate', route: 'Promo', webPath: '/promo' } }] }],
     colors: { background: null, card: 'surface', text: 'white', accent: 'gold' },
   });
 
   it('terms: italic, links as buttons, level indent', () => {
     const html = render([{ kind: 'widget', id: 'w', widget: terms('Desktop') }]);
-    expect(html).toMatch(/<button type="button" class="skw-link" aria-disabled="false"><strong><em>тук<\/em><\/strong><\/button>/);
+    expect(html).toMatch(/<button type="button" class="skw-link" aria-disabled="false"><strong><em>here<\/em><\/strong><\/button>/);
     expect(html).toContain('margin-inline-start:1.4em');
     expect(render([{ kind: 'widget', id: 'w', widget: terms('D') }], { interactive: false })).toContain('aria-disabled="true"');
   });

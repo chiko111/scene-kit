@@ -5,7 +5,7 @@ import type { WidgetOf } from '@chiko111/scene-kit-core/runtime';
 import { usePageContext } from '../pageContext';
 import { clamp, fontOf, widgetUnit } from './shared';
 
-/** Signed-in: "Участваш с:" + the user's number in a frame. Guest: guestText + the frame opens login. */
+/** Signed-in: "Your entries:" + the user's number in a frame. Guest: guestText + the frame opens login. */
 export function TicketCounter({ widget }: { widget: WidgetOf<'ticketCounter'> }) {
   const { palette, fonts, fontFamily, user, onAction, width } = usePageContext();
   const u = widgetUnit(width);

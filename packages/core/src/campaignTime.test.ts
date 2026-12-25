@@ -39,7 +39,7 @@ describe('calendarCells', () => {
     month: '2026-11',
     firstDay: 9,
     lastDay: 30,
-    specialDays: [{ day: 30, label: 'РОЖДЕН ДЕН' }],
+    specialDays: [{ day: 30, label: 'BIRTHDAY' }],
     today: '2026-11-24',
   });
   const days = weeks.flat().filter((c) => c.kind === 'day');
@@ -55,7 +55,7 @@ describe('calendarCells', () => {
     expect(state(23)).toMatchObject({ state: 'won' });
     expect(state(24)).toMatchObject({ state: 'today' });
     expect(state(25)).toMatchObject({ state: 'tomorrow' });
-    expect(state(30)).toMatchObject({ state: 'soon', special: 'РОЖДЕН ДЕН' });
+    expect(state(30)).toMatchObject({ state: 'soon', special: 'BIRTHDAY' });
   });
 });
 

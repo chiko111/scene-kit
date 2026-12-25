@@ -26,28 +26,28 @@ const raw = {
       kind: 'widget', id: 'tickets',
       widget: {
         type: 'ticketCounter', aspectRatio: 4.8, backgroundUri: null, background: 'surface', boxUri: null,
-        guestText: 'Моля влезте в профила си.', userText: 'Участваш с:', field: 'tickets',
+        guestText: 'Please sign in to your account.', userText: 'Your entries:', field: 'tickets',
         textColor: 'white', numberColor: 'white', loginAction: { type: 'navigate', route: 'Login' },
       },
     },
     {
       kind: 'widget', id: 'cal',
       widget: {
-        type: 'calendar', title: 'Ноември 2026', month: '2026-11', firstDay: 9, lastDay: 30, timeZone: 'Europe/Sofia',
-        prizeText: '33 000 €', wonText: 'СПЕЧЕЛЕНИ', watchText: 'Виж', todayText: 'Теглене до 20:00', todayChip: 'ДНЕС',
-        tomorrowText: 'Утре', soonText: 'Скоро', weekdayLabels: ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'НД'],
-        specialDays: [{ day: 30, label: 'РОЖДЕН ДЕН' }],
+        type: 'calendar', title: 'November 2026', month: '2026-11', firstDay: 9, lastDay: 30, timeZone: 'Europe/Sofia',
+        prizeText: '33 000 €', wonText: 'WON', watchText: 'View', todayText: 'Draw by 20:00', todayChip: 'TODAY',
+        tomorrowText: 'Tomorrow', soonText: 'Soon', weekdayLabels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+        specialDays: [{ day: 30, label: 'BIRTHDAY' }],
         colors: { background: null, board: 'surface', day: 'secondary', text: 'white', muted: 'onSurface', accent: 'gold', today: 'white', onToday: 'danger' },
       },
     },
     {
       kind: 'widget', id: 'terms',
       widget: {
-        type: 'terms', title: 'Правила', expandLabel: 'Покажи', collapseLabel: 'Скрий', previewBlocks: 10,
+        type: 'terms', title: 'Rules', expandLabel: 'Show', collapseLabel: 'Hide', previewBlocks: 10,
         blocks: [
-          { kind: 'numbered', spans: [{ text: 'Първо', bold: true }] },
-          { kind: 'numbered', spans: [{ text: 'Второ', bold: false }] },
-          { kind: 'paragraph', spans: [{ text: 'Текст', bold: false }] },
+          { kind: 'numbered', spans: [{ text: 'First', bold: true }] },
+          { kind: 'numbered', spans: [{ text: 'Second', bold: false }] },
+          { kind: 'paragraph', spans: [{ text: 'Text', bold: false }] },
         ],
         colors: { background: null, card: 'surface', text: 'white', accent: 'gold' },
       },
@@ -86,17 +86,17 @@ describe('PageView (server render)', () => {
     const html = render();
     expect(html).toMatch(/data-state="today"/);
     expect((html.match(/data-state="won"/g) ?? []).length).toBe(15); // 9 … 23 November
-    expect(html).toContain('РОЖДЕН ДЕН');
+    expect(html).toContain('BIRTHDAY');
   });
 
   it('shows the guest prompt or the user value in the ticket counter', () => {
-    expect(render()).toContain('Моля влезте в профила си.');
+    expect(render()).toContain('Please sign in to your account.');
     const html = render({ user: { loggedIn: true, fields: { tickets: 7 } } });
-    expect(html).toContain('Участваш с:');
+    expect(html).toContain('Your entries:');
     expect(html).toMatch(/<span>7<\/span>/);
   });
 
   it('groups numbered terms into one list', () => {
-    expect(render()).toMatch(/<ol><li><strong>Първо<\/strong><\/li><li><span>Второ<\/span><\/li><\/ol><p>/);
+    expect(render()).toMatch(/<ol><li><strong>First<\/strong><\/li><li><span>Second<\/span><\/li><\/ol><p>/);
   });
 });

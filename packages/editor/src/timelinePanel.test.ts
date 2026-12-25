@@ -28,7 +28,7 @@ const image = (effects: Effect[]): SceneNode => ({ ...createImageNode('https://c
 describe('bar geometry', () => {
   it('entrance / fade in / timeline / split text', () => {
     const bars = barsForNode(
-      text('Ала бала', [
+      text('Big deal', [
         { type: 'enter', preset: 'fadeUp', delayMs: 200, durationMs: 800 },
         tl(300, [0, 500, 1200]),
         { type: 'splitText', by: 'char', preset: 'fadeUp', staggerMs: 50, delayMs: 100, durationMs: 400 },
@@ -44,8 +44,8 @@ describe('bar geometry', () => {
   });
 
   it('split text pieces follow the renderer rule', () => {
-    expect(splitPieces('33 000 € ВСЕКИ ДЕН', 'char')).toBe(14);
-    expect(splitPieces('33 000 € ВСЕКИ ДЕН', 'word')).toBe(5);
+    expect(splitPieces('33 000 € EVERY DAY', 'char')).toBe(14);
+    expect(splitPieces('33 000 € EVERY DAY', 'word')).toBe(5);
     expect(splitPieces('😀ok', 'char')).toBe(3);
   });
 

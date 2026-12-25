@@ -24,17 +24,17 @@ describe('widget defaults', () => {
 
 describe('terms text format', () => {
   it('parses headings, bullets, numbered items, paragraphs and bold', () => {
-    const blocks = textToTerms('# Правила\n\n1. Първо **важно** нещо\n2. Второ\n- точка\nобикновен текст');
+    const blocks = textToTerms('# Rules\n\n1. First **important** thing\n2. Second\n- item\nplain text');
     expect(blocks.map((b) => b.kind)).toEqual(['heading', 'numbered', 'numbered', 'bullet', 'paragraph']);
     expect(blocks[1]?.spans).toEqual([
-      { text: 'Първо ', bold: false },
-      { text: 'важно', bold: true },
-      { text: ' нещо', bold: false },
+      { text: 'First ', bold: false },
+      { text: 'important', bold: true },
+      { text: ' thing', bold: false },
     ]);
   });
 
   it('round-trips', () => {
-    const text = '# Заглавие\n1. **Срок:** до 30.11\n2. Второ\n- точка\nабзац';
+    const text = '# Heading\n1. **Ends:** on 30.11\n2. Second\n- item\nparagraph';
     expect(termsToText(textToTerms(text))).toBe(text);
   });
 

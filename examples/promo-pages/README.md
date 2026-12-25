@@ -1,7 +1,8 @@
 # Real promo pages as scene-kit Pages
 
 Two live landing pages, converted from their original HTML/CSS/JS into scene-kit **Page JSON**, which
-renders natively on web and React Native:
+renders natively on web and React Native. The originals are in Bulgarian; the text quoted below is given in English
+(artwork images still contain Bulgarian text).
 
 | File | Original |
 |---|---|
@@ -20,7 +21,7 @@ The originals were read as data (inbet: its CMS HTML container + T&C container; 
 Netlify apps for desktop **and** mobile + the platform's Ticket container). Nothing from them is executed or
 embedded. The output is pure data: https images, palette tokens and whitelisted actions only.
 
-## inbet – "Лидерът раздава"
+## inbet – "The Leader Gives"
 
 | Original | Page JSON |
 |---|---|
@@ -28,18 +29,18 @@ embedded. The output is pure data: https images, palette tokens and whitelisted 
 | background image (`bgr-desk.png` / `bgr-mob.png`) | image node, full frame, `fit: cover` |
 | header `a.layer-01` (top 30px, width 50% / 86%, centred) | image node `header` + `enter: fadeDown` |
 | 7 path cards `.item-0N`: `top %`, `width %`, `translateX(-50%)` and the inner img's `left/right %` shift | image nodes `card1…7`. x = 50 − w/2 ± shift·w, y = top %, h from the image's natural aspect ratio |
-| card link `<a href="https://inbet.com/ingame/promo-landing/<slug>">` | image `action: navigate { route: "Promo", webPath: "/ingame/promo-landing/<slug>", params: { slug } }`, Bulgarian `alt` as the accessibility label |
+| card link `<a href="https://inbet.com/ingame/promo-landing/<slug>">` | image `action: navigate { route: "Promo", webPath: "/ingame/promo-landing/<slug>", params: { slug } }`, `alt` (translated into English) as the accessibility label |
 | idle animation `.animated-idle-1/3` (`idleFloat`, −10px, 5s / 5.5s) | `float` (distance in u, `durationMs` = half the cycle, because loops alternate) |
 | `.animated-idle-2/4` (`idleFloatAlt`, −8px ±0.5°, 6s / 6.5s) | `float` + `wiggle` (0.5°) |
 | `.delay-1…4` (0.3 / 0.9 / 1.2 / 1.8 s) | `delayMs` on the loops |
 | *(not in the original)* | an `enter` entrance per card (zoomIn, slide, bounceIn, flipIn), staggered 150 ms |
-| T&C container (69 KB HTML: `<ol>/<ul>/<li>/<p>/<strong>/<em>/<a>/<br>/<table>`) | `terms` widget: **411 blocks, nothing merged** (`numbered` / `bullet` / `paragraph`) with bold and italic spans, `level` nesting and link spans, `previewBlocks: 3`, the original's Bulgarian labels |
-| `<em>` notes ("*Изключение прави…") | `italic: true` spans (111) |
-| `<a href="https://inbet.com/…">` (3 links: INSLOT, КЕШБЕК РУЛЕТКА, Общи игрални условия) | span `action: navigate { route: "Web", webPath: "/…" }`; off-site links would stay plain text |
+| T&C container (69 KB HTML: `<ol>/<ul>/<li>/<p>/<strong>/<em>/<a>/<br>/<table>`) | `terms` widget: **411 blocks, nothing merged** (`numbered` / `bullet` / `paragraph`) with bold and italic spans, `level` nesting and link spans, `previewBlocks: 3`, the original's labels, translated into English |
+| `<em>` notes ("*An exception is…") | `italic: true` spans (111) |
+| `<a href="https://inbet.com/…">` (3 links: INSLOT, CASHBACK ROULETTE, General Gaming Terms and Rules) | span `action: navigate { route: "Web", webPath: "/…" }`; off-site links would stay plain text |
 | sub-items: the `<ul>` between numbered items, "&bull; …" lines and `<br>` continuation lines inside an item, `&nbsp;`-indented "2.2 …" points | `level: 1` (198 nested blocks; one level-2 line) |
 
-The T&C text was checked character for character against the source (whitespace normalised): all 37,828 text
-characters are kept.
+Before translation into English, the T&C text was checked character for character against the Bulgarian source
+(whitespace normalised): all 37,828 text characters were kept.
 
 ## winbet – "Happy Cashday"
 
@@ -50,9 +51,9 @@ characters are kept.
 | intro: `img` opacity 0→1 over 0.9 s (`--ease`) while `translateY(dy) scale(s)` → none over 1.4 s (`--ease-out` = `cubic-bezier(.16,1,.3,1)`); cake 80px/.96, prize 70px/.9 (+0.25 s), title 60px (+0.45 s), confetti −60px; mobile: cake 40px/.97, prize 36px/.92, title 30px | `timeline` per layer: 6 keyframes sampled from **the exact CSS curves** (both beziers evaluated in `build.py`), linear between samples, with the same per-layer delays and the mobile overrides |
 | idle: `heroFloat` 14px / 6s, `heroConfetti` 28px + 0.4° / 7s alternate, after 1.4s | cake `float` (3000 ms half cycle, delay 1400), confetti `float` + `wiggle` (delay 1400) |
 | platform "Ticket" container (background, centre box image, logged-in/out texts) | `ticketCounter` widget (aspect 3840/800, `field: "tickets"`, login → `navigate Login`) + **`mobileWidget`** with the container's mobile background (`mob-ticket-…-v4.png`, aspect 750/366) |
-| calendar (`LANDING_CONFIG.calendar`: Nov 2026, days 9–30, 33 000 €, special 30.11 "РОЖДЕН ДЕН") | `calendar` widget with the texts the page shows (СПЕЧЕЛЕНИ / Виж / ДНЕС / Теглене до 20:00 / Утре / Скоро, ПН…НД) |
+| calendar (`LANDING_CONFIG.calendar`: Nov 2026, days 9–30, 33 000 €, special 30.11 "BIRTHDAY") | `calendar` widget with the texts the page shows (WON / View / TODAY / Draw by 20:00 / Tomorrow / Soon, Mon…Sun) |
 | daily draws (`LANDING_CONFIG.draws`: `baseUrl` + `DDMM` + `novemberdraw.mp4`, poster, 9–30 Nov, Europe/Sofia, `releaseTime` 19:00, `announceTime` 20:00) | `drawVideos` widget: `videoUrlPattern …/tombola-draws/{DD}{MM}novemberdraw.mp4`, **`releaseTime 19:00` + `announceTime 20:00`**, the app's labels |
-| WINBET ORIGINALS (6 games, `target="_top"` game-launch links, "КЪМ КАЗИНОТО") | `gameCarousel`: game id = launch slug, `navigate { route: "GameLaunch", webPath: "/game-launch/…?…" }` with the full path and query; CTA → `navigate Casino /casino` |
+| WINBET ORIGINALS (6 games, `target="_top"` game-launch links, "GO TO CASINO") | `gameCarousel`: game id = launch slug, `navigate { route: "GameLaunch", webPath: "/game-launch/…?…" }` with the full path and query; CTA → `navigate Casino /casino` |
 | game corner badges: `badge: true` → `games.badgeImage` (Jackpot Cards corner), `badge: "<url>"` → that jackpot logo | `badgeUri` on all 6 games exactly as mapped (3× jackpot-cards-badge, Vip-BellLink, BellLink, cc_95px) |
 
 ## Approximated
@@ -111,11 +112,11 @@ The same winbet content, used to demonstrate the round-2 features (not a copy of
 
 - **hero → `slider`:** 2 slides, fade 900 ms, autoplay 8 s, loop, dots and arrows, pause on touch. Desktop and mobile variants.
   - slide 1 `birthday`: the original hero, plus **Ken Burns** on the satin, **parallax** (depth −0.35) on the
-    confetti, and a **tap trigger**: tapping the cake shows and plays the hidden (`startHidden`) gold "+7 билета" badge
+    confetti, and a **tap trigger**: tapping the cake shows and plays the hidden (`startHidden`) gold "+7 tickets" badge
     (shape + text, `bounceIn`).
-  - slide 2 `daily`: the same assets. "33 000 € ВСЕКИ ДЕН" with **splitText** (per character, fadeUp,
+  - slide 2 `daily`: the same assets. "33 000 € EVERY DAY" with **splitText** (per character, fadeUp,
     45 ms stagger), the prize zooming in then pulsing, and a **countdown** layer to 30.11.2026 23:59
-    Europe/Sofia ("2д 03ч 14м 09с", then "ЧЕСТИТ РОЖДЕН ДЕН!" after the end).
+    Europe/Sofia ("2d 03h 14m 09s", then "HAPPY BIRTHDAY!" after the end).
 - Tickets, calendar, draws and games are the same as the faithful page.
 
 `.cache/` holds downloaded originals (images, used only to read their sizes) and is gitignored.

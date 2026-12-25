@@ -7,20 +7,20 @@ const scene = (id: string) => ({ ...createScene('S', 2), id });
 
 const calendar = {
   type: 'calendar',
-  title: 'Ноември',
+  title: 'November',
   month: '2026-11',
   firstDay: 9,
   lastDay: 30,
   timeZone: 'Europe/Sofia',
   prizeText: '33 000 €',
-  wonText: 'СПЕЧЕЛЕНИ',
-  watchText: 'Виж',
-  todayText: 'Теглене до 20:00',
-  todayChip: 'ДНЕС',
-  tomorrowText: 'Утре',
-  soonText: 'Скоро',
-  weekdayLabels: ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'НД'],
-  specialDays: [{ day: 30, label: 'РОЖДЕН ДЕН' }],
+  wonText: 'WON',
+  watchText: 'View',
+  todayText: 'Draw by 20:00',
+  todayChip: 'TODAY',
+  tomorrowText: 'Tomorrow',
+  soonText: 'Soon',
+  weekdayLabels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+  specialDays: [{ day: 30, label: 'BIRTHDAY' }],
   colors: { background: null, board: 'surface', day: 'secondary', text: 'white', muted: 'onSurface', accent: 'gold', today: 'white', onToday: 'danger' },
 };
 
@@ -64,7 +64,7 @@ describe('parsePage', () => {
     const carousel = {
       type: 'gameCarousel', title: 'Games', backgroundUri: 'http://evil.example/x.png', background: null,
       games: [{ id: 'g1', name: 'Game', imageUri: 'https://cdn.example.com/g.png', action: { type: 'openGame', gameId: 'g1' } }],
-      playLabel: 'ИГРАЙ', ctaText: '', ctaLabel: '', ctaAction: null, colors: { text: 'white', accent: 'gold', onAccent: 'black' },
+      playLabel: 'PLAY', ctaText: '', ctaLabel: '', ctaAction: null, colors: { text: 'white', accent: 'gold', onAccent: 'black' },
     };
     const r = parsePage(page([{ kind: 'widget', id: 'c', widget: carousel }]));
     expect(r.ok && r.page.sections).toHaveLength(0);

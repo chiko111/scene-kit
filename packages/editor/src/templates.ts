@@ -59,7 +59,7 @@ function heroCta(): Scene {
     track(t, {
       ...createTextNode(t),
       name: 'Title',
-      text: 'ГОЛЯМАТА НАГРАДА',
+      text: 'THE BIG PRIZE',
       frame: f(10, 60, 80, 14),
       fontSize: 5.5,
       weight: '800',
@@ -69,7 +69,7 @@ function heroCta(): Scene {
     track(t, {
       ...createButtonNode(t, 'Register'),
       name: 'CTA',
-      label: 'ВЗЕМИ БОНУСА',
+      label: 'GET BONUS',
       frame: f(35, 78, 30, 13),
       effects: [
         { type: 'enter', preset: 'zoomIn', delayMs: 900, durationMs: 500 },
@@ -86,7 +86,7 @@ function prizeRow(): Scene {
     track(t, {
       ...createTextNode(t),
       name: 'Title',
-      text: 'ТВОИТЕ НАГРАДИ',
+      text: 'YOUR REWARDS',
       frame: f(10, 5, 80, 14),
       fontSize: 5,
       weight: '800',
@@ -114,7 +114,7 @@ function countdownBanner(): Scene {
     track(t, {
       ...createTextNode(t),
       name: 'Label',
-      text: 'ПРОМОЦИЯТА ПРИКЛЮЧВА СЛЕД',
+      text: 'PROMOTION ENDS IN',
       frame: f(5, 12, 90, 25),
       fontSize: 3.2,
       weight: '700',
@@ -136,7 +136,7 @@ function tapReveal(): Scene {
     const hint = track(t, {
       ...createTextNode(t),
       name: 'Hint',
-      text: 'НАТИСНИ КУТИЯТА',
+      text: 'TAP THE BOX',
       frame: f(20, 6, 60, 12),
       fontSize: 4,
       weight: '800',
@@ -162,7 +162,7 @@ function tapReveal(): Scene {
     const gift = track(t, {
       ...createImageNode(TEMPLATE_ART.box, f(38, 30, 24, 42), t),
       name: 'Gift box',
-      alt: 'Подарък – натисни',
+      alt: 'Gift – tap',
       triggers: [
         { do: 'show' as const, target: prize.id },
         { do: 'play' as const, target: prize.id },

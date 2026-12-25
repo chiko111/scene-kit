@@ -1,52 +1,52 @@
 # scene-kit
 
-> **Инсталиране и настройка стъпка по стъпка: [INSTALL.md](INSTALL.md)**
+> **Step-by-step installation and setup: [INSTALL.md](INSTALL.md)**
 
-Визуален редактор за бекофиса → JSON → анимиран компонент в React Native и React DOM.
+A visual back-office editor → JSON → an animated component in React Native and React DOM.
 
 ```
-Бекофис (SceneEditor)  ──save──▶  JSON + assets (CDN)  ──fetch──▶  parseScene()  ──▶  <SceneView />
-                                                                                       ├─ @chiko111/scene-kit-native (iOS/Android)
-                                                                                       └─ @chiko111/scene-kit-web    (web, mobile web)
+Back office (SceneEditor)  ──save──▶  JSON + assets (CDN)  ──fetch──▶  parseScene()  ──▶  <SceneView />
+                                                                                            ├─ @chiko111/scene-kit-native (iOS/Android)
+                                                                                            └─ @chiko111/scene-kit-web    (web, mobile web)
 ```
 
-| Пакет | Какво е | Зависимости |
+| Package | What it is | Dependencies |
 |---|---|---|
-| `@chiko111/scene-kit-core` | zod схема, `parseScene`, типове, helpers | `zod@4` |
-| `@chiko111/scene-kit-web` | `SceneView` за React DOM, CSS анимации | `react@19.2+` |
-| `@chiko111/scene-kit-native` | `SceneView` за RN, Reanimated + expo-image | RN 0.81+ (New Arch), Reanimated 4, expo-image |
-| `@chiko111/scene-kit-editor` | Редактор за бекофиса (React DOM) | `react@19.2+`, `@chiko111/scene-kit-web` |
+| `@chiko111/scene-kit-core` | zod schema, `parseScene`, types, helpers | `zod@4` |
+| `@chiko111/scene-kit-web` | `SceneView` for React DOM, CSS animations | `react@19.2+` |
+| `@chiko111/scene-kit-native` | `SceneView` for RN, Reanimated + expo-image | RN 0.81+ (New Arch), Reanimated 4, expo-image |
+| `@chiko111/scene-kit-editor` | Back-office editor (React DOM) | `react@19.2+`, `@chiko111/scene-kit-web` |
 
-## Инсталация
+## Installation
 
 ```bash
-# Бекофис
+# Back office
 npm i @chiko111/scene-kit-editor @chiko111/scene-kit-web @chiko111/scene-kit-core
 
-# Web сайт
+# Web site
 npm i @chiko111/scene-kit-web @chiko111/scene-kit-core
 
 # React Native
 npm i @chiko111/scene-kit-native @chiko111/scene-kit-core react-native-reanimated react-native-worklets expo-image
 
-# Backend (валидация преди запис)
+# Backend (validation before saving)
 npm i @chiko111/scene-kit-core
 ```
 
-Пакетите са ESM + `.d.ts`. `web` и `editor` са предварително компилирани с React Compiler (auto-memoization и без компилатор в проекта ви). Всички `@chiko111/scene-kit-*` пакети имат една обща версия — ползвайте еднакви версии навсякъде.
+The packages are ESM + `.d.ts`. `web` and `editor` are precompiled with React Compiler (auto-memoization even without the compiler in your project). All `@chiko111/scene-kit-*` packages share one version, so use the same version everywhere.
 
-## Модел
+## Model
 
-- **Слоеве**: `image` (статично, анимирано WebP/GIF), `text`, `button`, `shape`. Редът в `nodes` е z-order.
-- **Ефекти** (до 4 на слой, всеки тип веднъж): `pulse`, `outlinePulse`, `float`, `fadeIn`. Плюс `shadow`.
-- **Действия** (whitelist, никога код или URL): `navigate { route, params? }`, `openPromo { promoId }`, `openGame { gameId }`.
-- **Единици**: `frame` е в % от сцената; всичко останало (шрифт, радиус, сянка, outline, float) е в `u` = 1% от **ширината** на сцената. Затова изглежда еднакво на всеки екран.
-- **Цветове**: само theme токени (`primary`, `gold`…) — без hex в JSON. Всяка платформа подава своя `palette` от `Colors.*`.
+- **Layers**: `image` (static, animated WebP/GIF), `text`, `button`, `shape`. The order in `nodes` is the z-order.
+- **Effects** (up to 4 per layer, each type once): `pulse`, `outlinePulse`, `float`, `fadeIn`. Plus `shadow`.
+- **Actions** (whitelist, never code or a URL): `navigate { route, params? }`, `openPromo { promoId }`, `openGame { gameId }`.
+- **Units**: `frame` is in % of the scene; everything else (font, radius, shadow, outline, float) is in `u` = 1% of the scene **width**. That is why it looks the same on every screen.
+- **Colors**: theme tokens only (`primary`, `gold`…), no hex in the JSON. Each platform passes its own `palette` from `Colors.*`.
 
 ## React Native
 
 ```tsx
-// PromoBanner.tsx — рендерира се вътре в <Suspense fallback={...}>
+// PromoBanner.tsx — rendered inside <Suspense fallback={...}>
 import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -72,7 +72,7 @@ const palette: Palette = {
 
 const ALLOWED_ROUTES = new Set(['Home', 'Casino', 'LiveCasino', 'Sport', 'Promotions']);
 
-// use() изисква стабилен promise → кеширан по URL. В продукция: вашият data layer (React Query и т.н.).
+// use() needs a stable promise → cached by URL. In production: your data layer (React Query etc.).
 const sceneCache = new Map<string, Promise<Scene | null>>();
 
 function loadScene(url: string): Promise<Scene | null> {
@@ -82,10 +82,10 @@ function loadScene(url: string): Promise<Scene | null> {
     .then((res) => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))))
     .then((text) => {
       const result = parseScene(text);
-      return result.ok ? result.scene : null; // невалидна сцена → нищо (или ваш fallback)
+      return result.ok ? result.scene : null; // invalid scene → nothing (or your fallback)
     })
     .catch(() => {
-      sceneCache.delete(url); // позволява retry при следващ mount
+      sceneCache.delete(url); // allows a retry on the next mount
       return null;
     });
   sceneCache.set(url, promise);
@@ -127,36 +127,36 @@ const styles = StyleSheet.create({
 });
 ```
 
-> `navigation.navigate(action.route, …)` зависи от типизацията на навигацията ви — направете mapping от route към typed screen.
+> `navigation.navigate(action.route, …)` depends on how your navigation is typed: map each route to a typed screen.
 
-В FlatList/FlashList подавайте `active` от `onViewableItemsChanged`, за да спират анимациите извън екрана. App background се хваща вътрешно (`AppState`).
+In a FlatList/FlashList, pass `active` from `onViewableItemsChanged` so that animations stop off screen. App background is handled internally (`AppState`).
 
-**Изисквания**
-- New Architecture + RN 0.76+ (`boxShadow`, `borderRadius: '50%'`). Тествано типово с RN 0.87.
-- Reanimated 4 + `react-native-worklets` (Babel плъгина `react-native-worklets/plugin`).
-- `expo-image` → в bare workflow: `npx install-expo-modules@latest`.
-- Ползва се `.get()/.set()` на shared values — съвместимо с React Compiler.
+**Requirements**
+- New Architecture + RN 0.76+ (`boxShadow`, `borderRadius: '50%'`). Type-tested with RN 0.87.
+- Reanimated 4 + `react-native-worklets` (the `react-native-worklets/plugin` Babel plugin).
+- `expo-image` → in a bare workflow: `npx install-expo-modules@latest`.
+- Shared values are accessed with `.get()/.set()`, which is compatible with React Compiler.
 
-## Размер на сцената във frontend-а
+## Scene size in the frontend
 
-Сцената никога не се разтяга и не се реже: пропорцията ѝ идва от бекофиса (`aspectRatio`), а frontend-ът дава само границите. Всичко вътре (шрифтове, радиуси, сенки) е относително, така че изглежда еднакво при всеки размер, само по-голямо или по-малко.
+A scene is never stretched or cropped: its proportions come from the back office (`aspectRatio`), and the frontend only sets the bounds. Everything inside (fonts, radii, shadows) is relative, so it looks the same at any size, only bigger or smaller.
 
-| Prop | Какво прави |
+| Prop | What it does |
 |---|---|
-| *(нищо)* | заема цялата ширина на слота, височината следва пропорцията |
-| `maxWidth={600}` | не по-широка от 600, центрира се (за таблет/desktop) |
-| `maxHeight={180}` | не по-висока от 180, ширината намалява пропорционално |
-| `fit="contain"` | вписва се изцяло в слот с фиксирани ширина **и** височина, центрира се |
+| *(none)* | takes the full width of the slot, the height follows the aspect ratio |
+| `maxWidth={600}` | no wider than 600, centred (for tablet/desktop) |
+| `maxHeight={180}` | no taller than 180, the width shrinks proportionally |
+| `fit="contain"` | fits entirely inside a slot with a fixed width **and** height, centred |
 
 ```tsx
-// банер на цялата ширина, но максимум 200 висок
+// full-width banner, but at most 200 tall
 <SceneView scene={scene} palette={palette} maxHeight={200} />
 
-// слот с фиксиран размер (RN: височината идва от style на слота)
+// fixed-size slot (RN: the height comes from the slot style)
 <SceneView scene={scene} palette={palette} fit="contain" style={styles.slot} />
 ```
 
-Правило за бекофиса: **форматът на сцената да съответства на слота** (16:9 за банер, 1:1 за плочка). При `contain` сцена с друг формат ще остави празни ленти отстрани или горе и долу. Това е умишлено, вместо да се изкриви.
+Rule for the back office: **the scene format should match the slot** (16:9 for a banner, 1:1 for a tile). With `contain`, a scene in a different format leaves empty bands on the sides or at the top and bottom. This is intentional, instead of distorting it.
 
 ## Web (React DOM)
 
@@ -166,11 +166,11 @@ import { SceneView } from '@chiko111/scene-kit-web';
 <SceneView scene={scene} palette={palette} fontFamily="Inter, sans-serif" onAction={handleAction} />
 ```
 
-- CSS се инжектира веднъж през React 19 `<style href precedence>` — няма отделен CSS файл.
-- Size-ове с `cqw` (container query units) → всички модерни браузъри.
-- Автоматична пауза извън екрана (IntersectionObserver) и `prefers-reduced-motion`.
+- CSS is injected once through React 19 `<style href precedence>`; there is no separate CSS file.
+- Sizes use `cqw` (container query units) → all modern browsers.
+- Automatic pause off screen (IntersectionObserver) and `prefers-reduced-motion`.
 
-## Бекофис редактор
+## Back-office editor
 
 ```tsx
 import { parseScene, type Scene } from '@chiko111/scene-kit-core';
@@ -178,7 +178,7 @@ import { SceneEditor } from '@chiko111/scene-kit-editor';
 
 <div style={{ height: '100vh' }}>
   <SceneEditor
-    initialScene={existing /* вече минала през parseScene */}
+    initialScene={existing /* already passed through parseScene */}
     palette={palette}
     fontFamily="Inter, sans-serif"
     routes={['Home', 'Casino', 'LiveCasino', 'Sport', 'Promotions']}
@@ -203,52 +203,52 @@ import { SceneEditor } from '@chiko111/scene-kit-editor';
 </div>
 ```
 
-- Превюто в редактора е **същият** `@chiko111/scene-kit-web` рендерер → WYSIWYG.
-- Drag за местене, ъгли за resize (Shift пази пропорцията), стрелки за nudge (Shift = 1%).
-- Undo/redo (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z): drag или едно писане в поле = една стъпка.
+- The preview in the editor is **the same** `@chiko111/scene-kit-web` renderer → WYSIWYG.
+- Drag to move, corners to resize (Shift keeps the proportions), arrows to nudge (Shift = 1%).
+- Undo/redo (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z): one drag or one typing session in a field = one step.
 - Delete, Ctrl/Cmd+D (duplicate), Esc (deselect).
-- Невалидни стойности никога не влизат в сцената; Save валидира отново.
-- Темата на редактора се сменя чрез `--ske-*` CSS променливите.
+- Invalid values never get into the scene; Save validates again.
+- The editor theme is changed through the `--ske-*` CSS variables.
 
-**Сървърът също трябва да валидира**: `parseScene(body)` в API-то преди запис. Клиентската валидация не е защита.
+**The server must validate too**: `parseScene(body)` in the API before saving. Client-side validation is not protection.
 
 ## Backend (Spring Boot / Java)
 
-Готов пример с endpoint-и, валидация, storage и тестове: [`examples/spring-boot`](examples/spring-boot). Java валидира срещу `scene.schema.json`, която се генерира от същата схема и идва в `@chiko111/scene-kit-core`. За Node backend ползвай `validateScene()` от core.
+A ready example with endpoints, validation, storage and tests: [`examples/spring-boot`](examples/spring-boot). Java validates against `scene.schema.json`, which is generated from the same schema and ships in `@chiko111/scene-kit-core`. For a Node backend, use `validateScene()` from core.
 
-## Защо е безопасно за App Store / Google Play
+## Why it is safe for the App Store / Google Play
 
-JSON-ът е декларативни данни (позиции, текстове, токени, whitelisted actions) — не изпълним код. Няма `eval`, изрази, HTML или произволни URL-и. Изображенията са само `https://`. Неизвестни ефекти/слоеве се пропускат, непозната `version` връща `ok: false` → показвате fallback.
+The JSON is declarative data (positions, texts, tokens, whitelisted actions), not executable code. There is no `eval`, no expressions, no HTML and no arbitrary URLs. Images are `https://` only. Unknown effects/layers are skipped, and an unknown `version` returns `ok: false` → you show a fallback.
 
-## Ограничения (съзнателни)
+## Limitations (deliberate)
 
-- Resize с ъглите игнорира ротацията (ротираният слой се оразмерява в неротирано пространство). Ротацията се задава от полето.
-- Анимирано GIF/WebP в браузъра не може да се паузира от `<img>` — паузират се само ефектите. В RN `expo-image` го паузира (`autoplay`).
-- Сянката на изображение е правоъгълна (box-shadow) и на двете платформи, за да изглеждат еднакво. За PNG/WebP с прозрачност — "запечете" сянката в самия asset.
-- Шрифтът се подава с `fontFamily` на всяко място — същия в редактора, web и app, иначе текстът ще се пренася различно.
+- Resizing by the corners ignores rotation (a rotated layer is sized in unrotated space). Rotation is set from its field.
+- An animated GIF/WebP in the browser cannot be paused through `<img>`; only the effects pause. In RN, `expo-image` pauses it (`autoplay`).
+- An image shadow is rectangular (box-shadow) on both platforms, so that they look the same. For a PNG/WebP with transparency, "bake" the shadow into the asset itself.
+- The font is passed with `fontFamily` in every place: use the same one in the editor, web and app, otherwise text wraps differently.
 
-## Разработка
+## Development
 
 ```bash
 npm install
-npm run typecheck   # и четирите пакета
-npm test            # unit тестове
+npm run typecheck   # all four packages
+npm test            # unit tests
 npm run build       # tsup → packages/*/dist
-npm run check       # всичко горе наведнъж (същото като CI)
-npm run demo        # https://localhost:5173 — редактор + "app preview" (ползва src/, без build)
-npm run e2e         # Playwright тест срещу пуснатото demo
+npm run check       # all of the above at once (same as CI)
+npm run demo        # https://localhost:5173 — editor + "app preview" (uses src/, no build)
+npm run e2e         # Playwright test against the running demo
 ```
 
-В monorepo-то пакетите се резолват към `src/` чрез export condition `scene-kit-source` (tsconfig `customConditions`, Vite/Vitest `resolve.conditions`). Публикуваните пакети съдържат само `dist/`.
+Inside the monorepo, packages resolve to `src/` through the `scene-kit-source` export condition (tsconfig `customConditions`, Vite/Vitest `resolve.conditions`). Published packages contain only `dist/`.
 
 ## Release
 
-1. За всяка промяна: `npm run changeset` → избираш patch/minor/major и описание.
-2. Push в `main` → GitHub Action отваря PR **"chore: version packages"** (версии + CHANGELOG).
-3. Merge на този PR → Action-ът build-ва и публикува в npm с provenance.
+1. For every change: `npm run changeset` → choose patch/minor/major and write a description.
+2. Push to `main` → a GitHub Action opens a **"chore: version packages"** PR (versions + CHANGELOG).
+3. Merge that PR → the Action builds and publishes to npm with provenance.
 
-Еднократна настройка (вече направена):
-- **Trusted publishing** за всеки пакет в npm: package → Settings → Trusted Publisher → GitHub Actions, user `chiko111`, repo `scene-kit`, workflow `release.yml`. Без токени, нищо не изтича.
+One-time setup (already done):
+- **Trusted publishing** for each package in npm: package → Settings → Trusted Publisher → GitHub Actions, user `chiko111`, repo `scene-kit`, workflow `release.yml`. No tokens, nothing to leak.
 - GitHub repo → Settings → Actions → General → Workflow permissions: **Read and write** + **Allow GitHub Actions to create and approve pull requests**.
 
-Публикуваните версии остават в npm завинаги — trusted publishing е нужен само за публикуване на нови версии.
+Published versions stay in npm forever; trusted publishing is only needed to publish new versions.

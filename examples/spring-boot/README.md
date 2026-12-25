@@ -1,22 +1,22 @@
 # scene-kit × Spring Boot
 
-Backend за бекофис редактора и за приложенията. Тествано на **Spring Boot 4.1** и **3.5**, Java 17+.
+A backend for the back-office editor and for the apps. Tested on **Spring Boot 4.1** and **3.5**, Java 17+.
 
 ```
-БЕКОФИС (SceneEditor)                 SPRING BOOT                          ПРИЛОЖЕНИЯ (RN / web)
-onUpload(file) ── POST /api/scene-assets ─▶ проверка на файла → assets/
+BACK OFFICE (SceneEditor)             SPRING BOOT                          APPS (RN / web)
+onUpload(file) ── POST /api/scene-assets ─▶ file check → assets/
                ◀── { url } ───────────────
-onSave(scene)  ── PUT  /api/scenes/{id} ──▶ валидация → scenes/{id}.json
+onSave(scene)  ── PUT  /api/scenes/{id} ──▶ validation → scenes/{id}.json
 initialScene   ◀─ GET  /api/scenes/{id}
                                             GET /public/scenes/{id} ◀──────── fetch → parseScene → <SceneView/>
-                                            GET /public/scene-assets/{file} ◀─ изображенията в сцената
+                                            GET /public/scene-assets/{file} ◀─ the images in the scene
 ```
 
-## Какво копираш в своя backend
+## What to copy into your backend
 
-1. Пакета `io.github.chiko111.scenekit` (без `SceneKitApplication`, ако вече имаш приложение). Добави `@ConfigurationPropertiesScan` или `@EnableConfigurationProperties(SceneKitProperties.class)`.
+1. The `io.github.chiko111.scenekit` package (without `SceneKitApplication` if you already have an application). Add `@ConfigurationPropertiesScan` or `@EnableConfigurationProperties(SceneKitProperties.class)`.
 2. `src/main/resources/scene-kit/scene.schema.json`.
-3. Зависимостта:
+3. The dependency:
    ```xml
    <dependency>
      <groupId>com.networknt</groupId>
@@ -24,32 +24,32 @@ initialScene   ◀─ GET  /api/scenes/{id}
      <version>3.0.8</version>
    </dependency>
    ```
-4. Настройките от `application.yml` (`scene-kit.*` и `spring.servlet.multipart.*`).
+4. The settings from `application.yml` (`scene-kit.*` and `spring.servlet.multipart.*`).
 
-`scene.schema.json` се генерира от същата схема, която ползват приложенията, и идва в npm пакета (`@chiko111/scene-kit-core/scene.schema.json`). Когато обновиш scene-kit пакетите, обнови и този файл с версията от същия release.
+`scene.schema.json` is generated from the same schema the apps use and ships in the npm package (`@chiko111/scene-kit-core/scene.schema.json`). When you update the scene-kit packages, also update this file with the version from the same release.
 
-## Endpoint-и
+## Endpoints
 
-| Метод | Път | За | Защита |
+| Method | Path | Purpose | Access |
 |---|---|---|---|
-| POST | `/api/scene-assets` | Качване на снимка (multipart `file`) → `{ "url": "https://…" }` | бекофис |
-| PUT | `/api/scenes/{id}` | Запис на сцена (JSON) → 204 | бекофис |
-| GET | `/api/scenes/{id}` | Зареждане в редактора | бекофис |
-| GET | `/api/scenes` | Списък с id-та | бекофис |
-| GET | `/public/scenes/{id}` | Сцената за приложенията (ETag + кеш 60 s) | публичен |
-| GET | `/public/scene-assets/{file}` | Снимките (immutable кеш, 1 година) | публичен |
+| POST | `/api/scene-assets` | Image upload (multipart `file`) → `{ "url": "https://…" }` | back office |
+| PUT | `/api/scenes/{id}` | Save a scene (JSON) → 204 | back office |
+| GET | `/api/scenes/{id}` | Load into the editor | back office |
+| GET | `/api/scenes` | List of ids | back office |
+| GET | `/public/scenes/{id}` | The scene for the apps (ETag + 60 s cache) | public |
+| GET | `/public/scene-assets/{file}` | The images (immutable cache, 1 year) | public |
 
-Грешките винаги са `{"error": "...", "details": [...]}`. Редакторът показва `error`.
+Errors are always `{"error": "...", "details": [...]}`. The editor shows `error`.
 
-### Какво се проверява
-- **Снимки**: типът се познава по съдържанието (magic bytes), не по името или Content-Type. Разрешени са само WebP/PNG/JPEG/GIF. Името е SHA-256 на съдържанието, така че URL-ът никога не се променя и може да се кешира завинаги.
-- **Сцени**: JSON Schema + уникални id-та + по един ефект от тип + до 10 параметъра. Дублирани JSON ключове и непознати полета се отхвърлят. Лимит 256 KB.
-- **Пътища**: id и имената на файловете минават през whitelist regex, преди да стигнат до диска (без path traversal).
-- **История**: всяко записване пази копие в `scenes/_history/{id}/{timestamp}.json` (одит и rollback).
+### What is checked
+- **Images**: the type is detected from the content (magic bytes), not from the name or Content-Type. Only WebP/PNG/JPEG/GIF are allowed. The name is the SHA-256 of the content, so the URL never changes and can be cached forever.
+- **Scenes**: JSON Schema + unique ids + one effect per type + up to 10 parameters. Duplicate JSON keys and unknown fields are rejected. 256 KB limit.
+- **Paths**: ids and file names go through a whitelist regex before they reach the disk (no path traversal).
+- **History**: every save keeps a copy in `scenes/_history/{id}/{timestamp}.json` (audit and rollback).
 
-## Защита на `/api/**` (задължително)
+## Securing `/api/**` (required)
 
-Сложи endpoint-ите под същата защита като останалия бекофис. Пример със Spring Security:
+Put the endpoints behind the same security as the rest of your back office. Example with Spring Security:
 
 ```java
 @Bean
@@ -58,16 +58,16 @@ SecurityFilterChain sceneKitSecurity(HttpSecurity http) throws Exception {
       .securityMatcher("/api/scene-assets/**", "/api/scenes/**")
       .authorizeHttpRequests(a -> a.anyRequest().hasRole("BACKOFFICE_EDITOR"))
       .cors(Customizer.withDefaults())
-      .csrf(Customizer.withDefaults())   // ако бекофисът ползва cookie сесия
+      .csrf(Customizer.withDefaults())   // if the back office uses a cookie session
       .build();
 }
 ```
 
-Ако бекофисът е на друг домейн, задай `scene-kit.backoffice-origins`. `/public/**` е публичен по дизайн.
+If the back office is on another domain, set `scene-kit.backoffice-origins`. `/public/**` is public by design.
 
-## Как приложенията получават сцената
+## How the apps get the scene
 
-Сцената е обикновен JSON на фиксиран адрес. Най-простият модел е **id = място в приложението**: `home_banner`, `casino_top`, `promo_welcome`. В бекофиса редактираш сцена `home_banner`, а приложението винаги показва последната запазена версия, до 60 секунди след Save.
+A scene is plain JSON at a fixed address. The simplest model is **id = slot in the app**: `home_banner`, `casino_top`, `promo_welcome`. You edit the `home_banner` scene in the back office, and the app always shows the last saved version, within 60 seconds after Save.
 
 ```tsx
 // React Native — <Suspense fallback={null}><SceneSlot id="home_banner" /></Suspense>
@@ -98,23 +98,23 @@ function loadScene(id: string): Promise<Scene | null> {
 
 export function SceneSlot({ id }: { id: string }) {
   const scene = use(loadScene(id));
-  if (!scene) return null; // няма сцена или е невалидна → мястото просто е празно
+  if (!scene) return null; // no scene or an invalid one → the slot just stays empty
   return <SceneView scene={scene} palette={palette} onAction={handleAction} />;
 }
 ```
 
-На web е същото, само с `@chiko111/scene-kit-web`.
+On web it is the same, only with `@chiko111/scene-kit-web`.
 
-## Production бележки
+## Production notes
 
-- **`public-base-url` трябва да е https.** Схемата приема само `https://` изображения. В dev ползвай HTTPS (или CDN адрес), иначе редакторът ще откаже качената снимка.
-- **Няколко инстанции на backend-а**: `storage-dir` трябва да е споделен (NFS/volume) или смени `FileSystemSceneStorage` с S3/R2/GCS имплементация на `SceneStorage`.
-- **CDN/nginx**: можеш да сервираш `storage-dir/scenes` и `storage-dir/assets` директно и да махнеш `PublicSceneController`. Тогава `public-base-url` е CDN адресът.
+- **`public-base-url` must be https.** The schema accepts only `https://` images. In dev use HTTPS (or a CDN address), otherwise the editor will reject the uploaded image.
+- **Several backend instances**: `storage-dir` must be shared (NFS/volume), or replace `FileSystemSceneStorage` with an S3/R2/GCS implementation of `SceneStorage`.
+- **CDN/nginx**: you can serve `storage-dir/scenes` and `storage-dir/assets` directly and remove `PublicSceneController`. Then `public-base-url` is the CDN address.
 
-## Тестове
+## Tests
 
 ```bash
 mvn test
 ```
 
-`SceneValidatorTest` минава през същите fixtures (`valid-*` / `invalid-*`) като JS тестовете в `@chiko111/scene-kit-core`, така че Java и JS приемат и отхвърлят едно и също. Обновяване на копията в repo-то: `npm run sync:java`.
+`SceneValidatorTest` runs through the same fixtures (`valid-*` / `invalid-*`) as the JS tests in `@chiko111/scene-kit-core`, so Java and JS accept and reject the same things. To update the copies in the repo: `npm run sync:java`.

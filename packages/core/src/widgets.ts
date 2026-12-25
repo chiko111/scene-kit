@@ -69,17 +69,17 @@ export const CalendarWidgetSchema = z.object({
   timeZone: TimeZoneSchema,
   /** Shown on every day, e.g. "33 000 €". */
   prizeText: NonEmpty(30),
-  /** Stamp on days that are over, e.g. "СПЕЧЕЛЕНИ". */
+  /** Stamp on days that are over, e.g. "WON". */
   wonText: Text(30),
-  /** Button on days that are over, e.g. "Виж" (opens that day's draw). */
+  /** Button on days that are over, e.g. "View" (opens that day's draw). */
   watchText: Text(20),
-  /** Under today's prize, e.g. "Теглене до 20:00". */
+  /** Under today's prize, e.g. "Draw by 20:00". */
   todayText: Text(40),
-  /** Small chip on today, e.g. "ДНЕС". */
+  /** Small chip on today, e.g. "TODAY". */
   todayChip: Text(20),
   tomorrowText: Text(20),
   soonText: Text(20),
-  /** Mon … Sun column headers, e.g. ["ПН","ВТ",…]. */
+  /** Mon … Sun column headers, e.g. ["MON","TUE",…]. */
   weekdayLabels: z.array(Text(6)).length(7),
   specialDays: z
     .array(z.object({ day: z.number().int().min(1).max(31), label: NonEmpty(30) }))
@@ -108,18 +108,18 @@ export const DrawVideosWidgetSchema = z.object({
   timeZone: TimeZoneSchema,
   /** From this time today's video is shown. */
   releaseTime: TimeOfDaySchema,
-  /** Official draw time shown in the labels ({time}); defaults to releaseTime. e.g. video at 19:00, "до 20:00". */
+  /** Official draw time shown in the labels ({time}); defaults to releaseTime. e.g. video at 19:00, "by 20:00". */
   announceTime: TimeOfDaySchema.optional(),
   labels: z.object({
-    /** Small label above the date, e.g. "ТЕГЛЕНЕ ЗА". */
+    /** Small label above the date, e.g. "DRAW FOR". */
     drawFor: Text(40),
     today: Text(20),
-    /** {time} is replaced by releaseTime, e.g. "Тегленето ще бъде достъпно до {time}". */
+    /** {time} is replaced by releaseTime, e.g. "The draw will be available by {time}". */
     pending: Text(120),
-    /** {date} {time} placeholders, e.g. "Тегленето ще бъде на {date} в {time}". */
+    /** {date} {time} placeholders, e.g. "The draw will be on {date} at {time}". */
     future: Text(120),
     backToToday: Text(30),
-    /** Mon … Sun names, e.g. ["Понеделник", …]. */
+    /** Mon … Sun names, e.g. ["Monday", …]. */
     weekdays: z.array(Text(20)).length(7),
   }),
   colors: z.object({
@@ -155,9 +155,9 @@ export const GameCarouselWidgetSchema = z.object({
     )
     .min(1)
     .max(MAX_CAROUSEL_GAMES),
-  /** Label of the button on the centred game, e.g. "ИГРАЙ". */
+  /** Label of the button on the centred game, e.g. "PLAY". */
   playLabel: Text(20),
-  /** Footer, e.g. "НЕ НАМИРАШ СВОЯТА ИГРА?" + button "КЪМ КАЗИНОТО". Empty ctaLabel = no footer. */
+  /** Footer, e.g. "CAN'T FIND YOUR GAME?" + button "TO THE CASINO". Empty ctaLabel = no footer. */
   ctaText: Text(80),
   ctaLabel: Text(40),
   ctaAction: ActionSchema.nullable(),

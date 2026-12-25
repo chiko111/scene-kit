@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "neon-night",
-  "name": "Неонова нощ – турнир по слотове",
+  "name": "Neon Night – slots tournament",
   "background": "background",
   "mobileBreakpoint": 600,
   "maxWidth": 1920,
@@ -15,7 +15,7 @@
           "scene": {
             "version": 1,
             "id": "nn_hero1_d",
-            "name": "Слайд 1 – Неонова нощ (desktop)",
+            "name": "Slide 1 – Neon Night (desktop)",
             "aspectRatio": 2.133333,
             "background": "background",
             "nodes": [
@@ -98,7 +98,7 @@
               },
               {
                 "id": "title",
-                "name": "НЕОНОВА НОЩ (chrome)",
+                "name": "NEON NIGHT (chrome)",
                 "frame": {
                   "x": 16,
                   "y": 3,
@@ -148,12 +148,12 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/title-desk.webp",
                 "fit": "contain",
-                "alt": "Неонова нощ",
+                "alt": "Neon Night",
                 "radius": 0
               },
               {
                 "id": "subtitle",
-                "name": "ТУРНИР ПО СЛОТОВЕ",
+                "name": "SLOTS TOURNAMENT",
                 "frame": {
                   "x": 20,
                   "y": 29.54,
@@ -190,7 +190,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ТУРНИР ПО СЛОТОВЕ",
+                "text": "SLOTS TOURNAMENT",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 2.2,
@@ -199,7 +199,7 @@
               },
               {
                 "id": "label",
-                "name": "ЗАПОЧВА СЛЕД",
+                "name": "STARTS IN",
                 "frame": {
                   "x": 30,
                   "y": 66,
@@ -225,7 +225,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ЗАПОЧВА СЛЕД",
+                "text": "STARTS IN",
                 "color": "onSurface",
                 "font": "heading",
                 "fontSize": 1.3,
@@ -268,12 +268,12 @@
                 "timeZone": "Europe/Sofia",
                 "format": "dhms",
                 "labels": {
-                  "days": "д",
-                  "hours": "ч",
-                  "minutes": "м",
-                  "seconds": "с"
+                  "days": "d",
+                  "hours": "h",
+                  "minutes": "m",
+                  "seconds": "s"
                 },
-                "endedText": "ТУРНИРЪТ ЗАПОЧНА!",
+                "endedText": "TOURNAMENT IS ON!",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 3.2,
@@ -282,7 +282,7 @@
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 41.0,
                   "y": 84,
@@ -308,7 +308,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -336,7 +336,7 @@
           "mobileScene": {
             "version": 1,
             "id": "nn_hero1_m",
-            "name": "Слайд 1 – Неонова нощ (mobile)",
+            "name": "Slide 1 – Neon Night (mobile)",
             "aspectRatio": 0.681818,
             "background": "background",
             "nodes": [
@@ -419,7 +419,7 @@
               },
               {
                 "id": "title",
-                "name": "НЕОНОВА НОЩ (chrome)",
+                "name": "NEON NIGHT (chrome)",
                 "frame": {
                   "x": 4,
                   "y": 5,
@@ -469,12 +469,12 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/title-mob.webp",
                 "fit": "contain",
-                "alt": "Неонова нощ",
+                "alt": "Neon Night",
                 "radius": 0
               },
               {
                 "id": "subtitle",
-                "name": "ТУРНИР ПО СЛОТОВЕ",
+                "name": "SLOTS TOURNAMENT",
                 "frame": {
                   "x": 4,
                   "y": 40.67,
@@ -511,7 +511,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ТУРНИР ПО СЛОТОВЕ",
+                "text": "SLOTS TOURNAMENT",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 5.2,
@@ -520,7 +520,7 @@
               },
               {
                 "id": "label",
-                "name": "ЗАПОЧВА СЛЕД",
+                "name": "STARTS IN",
                 "frame": {
                   "x": 10,
                   "y": 69,
@@ -546,7 +546,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ЗАПОЧВА СЛЕД",
+                "text": "STARTS IN",
                 "color": "onSurface",
                 "font": "heading",
                 "fontSize": 3.6,
@@ -589,12 +589,12 @@
                 "timeZone": "Europe/Sofia",
                 "format": "dhms",
                 "labels": {
-                  "days": "д",
-                  "hours": "ч",
-                  "minutes": "м",
-                  "seconds": "с"
+                  "days": "d",
+                  "hours": "h",
+                  "minutes": "m",
+                  "seconds": "s"
                 },
-                "endedText": "ТУРНИРЪТ ЗАПОЧНА!",
+                "endedText": "TOURNAMENT IS ON!",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 6.6,
@@ -603,7 +603,7 @@
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 22.0,
                   "y": 86,
@@ -629,7 +629,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -660,7 +660,7 @@
           "scene": {
             "version": 1,
             "id": "nn_hero2_d",
-            "name": "Слайд 2 – Награден фонд (desktop)",
+            "name": "Slide 2 – Prize pool (desktop)",
             "aspectRatio": 2.133333,
             "background": "background",
             "nodes": [
@@ -743,7 +743,7 @@
               },
               {
                 "id": "fund",
-                "name": "НАГРАДЕН ФОНД",
+                "name": "PRIZE POOL",
                 "frame": {
                   "x": 25,
                   "y": 8,
@@ -772,7 +772,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "НАГРАДЕН ФОНД",
+                "text": "PRIZE POOL",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 2.8,
@@ -842,7 +842,7 @@
               },
               {
                 "id": "top",
-                "name": "ЗА ТОП 50 ИГРАЧИ",
+                "name": "TOP 50 PLAYERS",
                 "frame": {
                   "x": 30,
                   "y": 69,
@@ -868,7 +868,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ЗА ТОП 50 ИГРАЧИ",
+                "text": "TOP 50 PLAYERS",
                 "color": "onSurface",
                 "font": "heading",
                 "fontSize": 1.6,
@@ -1060,7 +1060,7 @@
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 41.0,
                   "y": 84,
@@ -1086,7 +1086,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -1114,7 +1114,7 @@
           "mobileScene": {
             "version": 1,
             "id": "nn_hero2_m",
-            "name": "Слайд 2 – Награден фонд (mobile)",
+            "name": "Slide 2 – Prize pool (mobile)",
             "aspectRatio": 0.681818,
             "background": "background",
             "nodes": [
@@ -1197,7 +1197,7 @@
               },
               {
                 "id": "fund",
-                "name": "НАГРАДЕН ФОНД",
+                "name": "PRIZE POOL",
                 "frame": {
                   "x": 4,
                   "y": 12,
@@ -1226,7 +1226,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "НАГРАДЕН ФОНД",
+                "text": "PRIZE POOL",
                 "color": "secondary",
                 "font": "heading",
                 "fontSize": 6.4,
@@ -1296,7 +1296,7 @@
               },
               {
                 "id": "top",
-                "name": "ЗА ТОП 50 ИГРАЧИ",
+                "name": "TOP 50 PLAYERS",
                 "frame": {
                   "x": 10,
                   "y": 71,
@@ -1322,7 +1322,7 @@
                   }
                 ],
                 "type": "text",
-                "text": "ЗА ТОП 50 ИГРАЧИ",
+                "text": "TOP 50 PLAYERS",
                 "color": "onSurface",
                 "font": "heading",
                 "fontSize": 4.6,
@@ -1514,7 +1514,7 @@
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 22.0,
                   "y": 86,
@@ -1540,7 +1540,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -1571,7 +1571,7 @@
           "scene": {
             "version": 1,
             "id": "nn_hero3_d",
-            "name": "Слайд 3 – Всяка нощ (desktop)",
+            "name": "Slide 3 – Every night (desktop)",
             "aspectRatio": 2.133333,
             "background": "background",
             "nodes": [
@@ -1682,12 +1682,12 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/moon-clock.webp",
                 "fit": "contain",
-                "alt": "Луна и неонов часовник",
+                "alt": "Moon and neon clock",
                 "radius": 0
               },
               {
                 "id": "sign",
-                "name": "ВСЯКА НОЩ 21:00 – 02:00",
+                "name": "EVERY NIGHT 21:00 – 02:00",
                 "frame": {
                   "x": 41,
                   "y": 10,
@@ -1719,7 +1719,7 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/sign-hours.webp",
                 "fit": "contain",
-                "alt": "Всяка нощ 21:00 – 02:00",
+                "alt": "Every night 21:00 – 02:00",
                 "radius": 0
               },
               {
@@ -1782,11 +1782,11 @@
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/equalizer.json",
                 "loop": true,
                 "speed": 1,
-                "alt": "Неонов еквалайзер"
+                "alt": "Neon equalizer"
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 41.0,
                   "y": 84,
@@ -1812,7 +1812,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -1840,7 +1840,7 @@
           "mobileScene": {
             "version": 1,
             "id": "nn_hero3_m",
-            "name": "Слайд 3 – Всяка нощ (mobile)",
+            "name": "Slide 3 – Every night (mobile)",
             "aspectRatio": 0.681818,
             "background": "background",
             "nodes": [
@@ -1951,12 +1951,12 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/moon-clock.webp",
                 "fit": "contain",
-                "alt": "Луна и неонов часовник",
+                "alt": "Moon and neon clock",
                 "radius": 0
               },
               {
                 "id": "sign",
-                "name": "ВСЯКА НОЩ 21:00 – 02:00",
+                "name": "EVERY NIGHT 21:00 – 02:00",
                 "frame": {
                   "x": 4,
                   "y": 42,
@@ -1988,7 +1988,7 @@
                 "type": "image",
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/sign-hours.webp",
                 "fit": "contain",
-                "alt": "Всяка нощ 21:00 – 02:00",
+                "alt": "Every night 21:00 – 02:00",
                 "radius": 0
               },
               {
@@ -2051,11 +2051,11 @@
                 "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/equalizer.json",
                 "loop": true,
                 "speed": 1,
-                "alt": "Неонов еквалайзер"
+                "alt": "Neon equalizer"
               },
               {
                 "id": "cta",
-                "name": "ВКЛЮЧИ СЕ",
+                "name": "JOIN NOW",
                 "frame": {
                   "x": 22.0,
                   "y": 86,
@@ -2081,7 +2081,7 @@
                   }
                 ],
                 "type": "button",
-                "label": "ВКЛЮЧИ СЕ",
+                "label": "JOIN NOW",
                 "action": {
                   "type": "navigate",
                   "route": "Login"
@@ -2124,7 +2124,7 @@
       "scene": {
         "version": 1,
         "id": "nn_howto_d",
-        "name": "Как се играе (desktop)",
+        "name": "How to play (desktop)",
         "aspectRatio": 1.92,
         "background": "background",
         "nodes": [
@@ -2150,7 +2150,7 @@
           },
           {
             "id": "title",
-            "name": "КАК СЕ ИГРАЕ",
+            "name": "HOW TO PLAY",
             "frame": {
               "x": 20,
               "y": 5,
@@ -2181,7 +2181,7 @@
               }
             ],
             "type": "text",
-            "text": "КАК СЕ ИГРАЕ",
+            "text": "HOW TO PLAY",
             "color": "primary",
             "font": "heading",
             "fontSize": 3.6,
@@ -2206,7 +2206,7 @@
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/equalizer.json",
             "loop": true,
             "speed": 1,
-            "alt": "Неонов еквалайзер"
+            "alt": "Neon equalizer"
           },
           {
             "id": "cab1",
@@ -2238,7 +2238,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-1.webp",
             "fit": "contain",
-            "alt": "Стъпка 1: Регистрирай се",
+            "alt": "Step 1: Sign up",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2254,7 +2254,7 @@
           },
           {
             "id": "cap1",
-            "name": "Регистрирай се",
+            "name": "Sign up",
             "frame": {
               "x": 10.0,
               "y": 76.77,
@@ -2274,7 +2274,7 @@
               }
             ],
             "type": "text",
-            "text": "Регистрирай се",
+            "text": "Sign up",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 1.6,
@@ -2311,7 +2311,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-2.webp",
             "fit": "contain",
-            "alt": "Стъпка 2: Играй избраните слотове",
+            "alt": "Step 2: Play the selected slots",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2327,7 +2327,7 @@
           },
           {
             "id": "cap2",
-            "name": "Играй избраните слотове",
+            "name": "Play the selected slots",
             "frame": {
               "x": 37.5,
               "y": 76.77,
@@ -2347,7 +2347,7 @@
               }
             ],
             "type": "text",
-            "text": "Играй избраните слотове",
+            "text": "Play the selected slots",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 1.6,
@@ -2384,7 +2384,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-3.webp",
             "fit": "contain",
-            "alt": "Стъпка 3: Трупай точки и печели",
+            "alt": "Step 3: Earn points and win",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2400,7 +2400,7 @@
           },
           {
             "id": "cap3",
-            "name": "Трупай точки и печели",
+            "name": "Earn points and win",
             "frame": {
               "x": 65.0,
               "y": 76.77,
@@ -2420,7 +2420,7 @@
               }
             ],
             "type": "text",
-            "text": "Трупай точки и печели",
+            "text": "Earn points and win",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 1.6,
@@ -2432,7 +2432,7 @@
       "mobileScene": {
         "version": 1,
         "id": "nn_howto_m",
-        "name": "Как се играе (mobile)",
+        "name": "How to play (mobile)",
         "aspectRatio": 0.441176,
         "background": "background",
         "nodes": [
@@ -2458,7 +2458,7 @@
           },
           {
             "id": "title",
-            "name": "КАК СЕ ИГРАЕ",
+            "name": "HOW TO PLAY",
             "frame": {
               "x": 4,
               "y": 2.5,
@@ -2489,7 +2489,7 @@
               }
             ],
             "type": "text",
-            "text": "КАК СЕ ИГРАЕ",
+            "text": "HOW TO PLAY",
             "color": "primary",
             "font": "heading",
             "fontSize": 8.4,
@@ -2514,7 +2514,7 @@
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/equalizer.json",
             "loop": true,
             "speed": 1,
-            "alt": "Неонов еквалайзер"
+            "alt": "Neon equalizer"
           },
           {
             "id": "cab1",
@@ -2546,7 +2546,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-1.webp",
             "fit": "contain",
-            "alt": "Стъпка 1: Регистрирай се",
+            "alt": "Step 1: Sign up",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2562,7 +2562,7 @@
           },
           {
             "id": "cap1",
-            "name": "Регистрирай се",
+            "name": "Sign up",
             "frame": {
               "x": 44,
               "y": 21.91,
@@ -2582,7 +2582,7 @@
               }
             ],
             "type": "text",
-            "text": "Регистрирай се",
+            "text": "Sign up",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 4.6,
@@ -2619,7 +2619,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-2.webp",
             "fit": "contain",
-            "alt": "Стъпка 2: Играй избраните слотове",
+            "alt": "Step 2: Play the selected slots",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2635,7 +2635,7 @@
           },
           {
             "id": "cap2",
-            "name": "Играй избраните слотове",
+            "name": "Play the selected slots",
             "frame": {
               "x": 4,
               "y": 50.91,
@@ -2655,7 +2655,7 @@
               }
             ],
             "type": "text",
-            "text": "Играй избраните слотове",
+            "text": "Play the selected slots",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 4.6,
@@ -2692,7 +2692,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/cabinet-3.webp",
             "fit": "contain",
-            "alt": "Стъпка 3: Трупай точки и печели",
+            "alt": "Step 3: Earn points and win",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -2708,7 +2708,7 @@
           },
           {
             "id": "cap3",
-            "name": "Трупай точки и печели",
+            "name": "Earn points and win",
             "frame": {
               "x": 44,
               "y": 79.91,
@@ -2728,7 +2728,7 @@
               }
             ],
             "type": "text",
-            "text": "Трупай точки и печели",
+            "text": "Earn points and win",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 4.6,
@@ -2744,7 +2744,7 @@
       "scene": {
         "version": 1,
         "id": "nn_prizes_d",
-        "name": "Награди (desktop)",
+        "name": "Prizes (desktop)",
         "aspectRatio": 1.745455,
         "background": "background",
         "nodes": [
@@ -2770,7 +2770,7 @@
           },
           {
             "id": "title",
-            "name": "НАГРАДИ",
+            "name": "PRIZES",
             "frame": {
               "x": 30,
               "y": 4,
@@ -2799,7 +2799,7 @@
               }
             ],
             "type": "text",
-            "text": "НАГРАДИ",
+            "text": "PRIZES",
             "color": "gold",
             "font": "heading",
             "fontSize": 3.6,
@@ -3413,7 +3413,7 @@
           },
           {
             "id": "points",
-            "name": "1 точка за всеки 1 € залог на турнирните",
+            "name": "1 point for every €1 bet on tournament s",
             "frame": {
               "x": 20,
               "y": 90.4,
@@ -3433,7 +3433,7 @@
               }
             ],
             "type": "text",
-            "text": "1 точка за всеки 1 € залог на турнирните слотове",
+            "text": "1 point for every €1 bet on tournament slots",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 1.3,
@@ -3445,7 +3445,7 @@
       "mobileScene": {
         "version": 1,
         "id": "nn_prizes_m",
-        "name": "Награди (mobile)",
+        "name": "Prizes (mobile)",
         "aspectRatio": 0.833333,
         "background": "background",
         "nodes": [
@@ -3471,7 +3471,7 @@
           },
           {
             "id": "title",
-            "name": "НАГРАДИ",
+            "name": "PRIZES",
             "frame": {
               "x": 4,
               "y": 2.5,
@@ -3500,7 +3500,7 @@
               }
             ],
             "type": "text",
-            "text": "НАГРАДИ",
+            "text": "PRIZES",
             "color": "gold",
             "font": "heading",
             "fontSize": 8.4,
@@ -4114,7 +4114,7 @@
           },
           {
             "id": "points",
-            "name": "1 точка за всеки 1 € залог на турнирните",
+            "name": "1 point for every €1 bet on tournament s",
             "frame": {
               "x": 6,
               "y": 74.4,
@@ -4134,7 +4134,7 @@
               }
             ],
             "type": "text",
-            "text": "1 точка за всеки 1 € залог на турнирните слотове",
+            "text": "1 point for every €1 bet on tournament slots",
             "color": "onSurface",
             "font": "heading",
             "fontSize": 3.8,
@@ -4150,7 +4150,7 @@
       "scene": {
         "version": 1,
         "id": "nn_mystery_d",
-        "name": "Мистериозна кутия (desktop)",
+        "name": "Mystery box (desktop)",
         "aspectRatio": 2.133333,
         "background": "background",
         "nodes": [
@@ -4176,7 +4176,7 @@
           },
           {
             "id": "title",
-            "name": "МИСТЕРИОЗНА КУТИЯ",
+            "name": "MYSTERY BOX",
             "frame": {
               "x": 20,
               "y": 5,
@@ -4205,7 +4205,7 @@
               }
             ],
             "type": "text",
-            "text": "МИСТЕРИОЗНА КУТИЯ",
+            "text": "MYSTERY BOX",
             "color": "primary",
             "font": "heading",
             "fontSize": 3.2,
@@ -4313,7 +4313,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/giftbox.webp",
             "fit": "contain",
-            "alt": "Мистериозна кутия – докосни",
+            "alt": "Mystery box – tap",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -4355,7 +4355,7 @@
           },
           {
             "id": "hint",
-            "name": "ДОКОСНИ КУТИЯТА",
+            "name": "TAP THE BOX",
             "frame": {
               "x": 30,
               "y": 66.93,
@@ -4381,7 +4381,7 @@
               }
             ],
             "type": "text",
-            "text": "ДОКОСНИ КУТИЯТА",
+            "text": "TAP THE BOX",
             "color": "secondary",
             "font": "heading",
             "fontSize": 1.8,
@@ -4467,7 +4467,7 @@
       "mobileScene": {
         "version": 1,
         "id": "nn_mystery_m",
-        "name": "Мистериозна кутия (mobile)",
+        "name": "Mystery box (mobile)",
         "aspectRatio": 0.75,
         "background": "background",
         "nodes": [
@@ -4493,7 +4493,7 @@
           },
           {
             "id": "title",
-            "name": "МИСТЕРИОЗНА КУТИЯ",
+            "name": "MYSTERY BOX",
             "frame": {
               "x": 4,
               "y": 3,
@@ -4522,7 +4522,7 @@
               }
             ],
             "type": "text",
-            "text": "МИСТЕРИОЗНА КУТИЯ",
+            "text": "MYSTERY BOX",
             "color": "primary",
             "font": "heading",
             "fontSize": 6.6,
@@ -4630,7 +4630,7 @@
             "type": "image",
             "uri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/giftbox.webp",
             "fit": "contain",
-            "alt": "Мистериозна кутия – докосни",
+            "alt": "Mystery box – tap",
             "radius": 0,
             "hover": {
               "scale": 1.06,
@@ -4672,7 +4672,7 @@
           },
           {
             "id": "hint",
-            "name": "ДОКОСНИ КУТИЯТА",
+            "name": "TAP THE BOX",
             "frame": {
               "x": 4,
               "y": 65.0,
@@ -4698,7 +4698,7 @@
               }
             ],
             "type": "text",
-            "text": "ДОКОСНИ КУТИЯТА",
+            "text": "TAP THE BOX",
             "color": "secondary",
             "font": "heading",
             "fontSize": 5.6,
@@ -4787,7 +4787,7 @@
       "id": "games",
       "widget": {
         "type": "gameCarousel",
-        "title": "ТУРНИРНИ СЛОТОВЕ",
+        "title": "TOURNAMENT SLOTS",
         "backgroundUri": "https://ibbgcdn.kubdev.com/common-content/landing-pages/container/neon-night/carousel-bg.webp",
         "background": "background",
         "games": [
@@ -4846,9 +4846,9 @@
             }
           }
         ],
-        "playLabel": "ИГРАЙ",
-        "ctaText": "ОЩЕ ИГРИ В КАЗИНОТО",
-        "ctaLabel": "КЪМ КАЗИНОТО",
+        "playLabel": "PLAY",
+        "ctaText": "MORE CASINO GAMES",
+        "ctaLabel": "GO TO CASINO",
         "ctaAction": {
           "type": "navigate",
           "route": "Casino",
@@ -4867,24 +4867,24 @@
       "id": "terms",
       "widget": {
         "type": "terms",
-        "title": "ПРАВИЛА И УСЛОВИЯ:",
-        "expandLabel": "ПОКАЖИ ВСИЧКИ ПРАВИЛА",
-        "collapseLabel": "СКРИЙ ПРАВИЛАТА",
+        "title": "TERMS AND CONDITIONS:",
+        "expandLabel": "SHOW ALL RULES",
+        "collapseLabel": "HIDE RULES",
         "previewBlocks": 3,
         "blocks": [
           {
             "kind": "numbered",
             "spans": [
               {
-                "text": "Турнирът „",
+                "text": "The “",
                 "bold": false
               },
               {
-                "text": "НЕОНОВА НОЩ",
+                "text": "NEON NIGHT",
                 "bold": true
               },
               {
-                "text": "“ се провежда от 05.12.2026 г. до 14.12.2026 г., всяка вечер от 21:00 ч. до 02:00 ч. българско време.",
+                "text": "” tournament runs from 05.12.2026 to 14.12.2026, every night from 21:00 to 02:00 Bulgarian time.",
                 "bold": false
               }
             ]
@@ -4893,15 +4893,15 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Участват само регистрирани и верифицирани потребители, навършили ",
+                "text": "Only registered and verified users aged ",
                 "bold": false
               },
               {
-                "text": "18 години",
+                "text": "18 or over",
                 "bold": true
               },
               {
-                "text": ".",
+                "text": " may take part.",
                 "bold": false
               }
             ]
@@ -4910,7 +4910,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "За всеки 1 € залог на турнирните слотове участникът получава 1 точка. Залози с бонус средства не носят точки.",
+                "text": "Participants get 1 point for every €1 bet on the tournament slots. Bets placed with bonus funds earn no points.",
                 "bold": false
               }
             ]
@@ -4919,7 +4919,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Класирането се определя по общия брой точки. При равенство по-напред е участникът, достигнал резултата по-рано.",
+                "text": "The ranking is based on the total number of points. In a tie, the participant who reached the score first ranks higher.",
                 "bold": false
               }
             ]
@@ -4928,7 +4928,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Наградният фонд от ",
+                "text": "The prize pool of ",
                 "bold": false
               },
               {
@@ -4936,7 +4936,7 @@
                 "bold": true
               },
               {
-                "text": " се разпределя между първите 50 участници в класирането.",
+                "text": " is shared among the top 50 participants in the ranking.",
                 "bold": false
               }
             ]
@@ -4945,7 +4945,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Наградите се начисляват до 72 часа след края на турнира.",
+                "text": "Prizes are credited within 72 hours after the tournament ends.",
                 "bold": false
               }
             ]
@@ -4954,7 +4954,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Безплатните завъртания от мистериозната кутия са валидни 24 часа и подлежат на превъртане ",
+                "text": "Free spins from the mystery box are valid for 24 hours and are subject to a wagering requirement of ",
                 "bold": false
               },
               {
@@ -4971,7 +4971,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Всеки участник може да отвори мистериозната кутия веднъж на ден.",
+                "text": "Each participant may open the mystery box once a day.",
                 "bold": false
               }
             ]
@@ -4980,7 +4980,7 @@
             "kind": "numbered",
             "spans": [
               {
-                "text": "Организаторът си запазва правото да променя или прекратява турнира при нарушение на правилата.",
+                "text": "The organiser reserves the right to change or end the tournament if the rules are breached.",
                 "bold": false
               }
             ]
@@ -4989,7 +4989,7 @@
             "kind": "paragraph",
             "spans": [
               {
-                "text": "18+ | Играй отговорно. Хазартът може да доведе до пристрастяване.",
+                "text": "18+ | Play responsibly. Gambling can be addictive.",
                 "bold": true
               }
             ]

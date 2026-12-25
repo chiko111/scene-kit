@@ -208,7 +208,7 @@ export function LottieContent({ node, running, reducedMotion }: { node: NodeOf<'
 
 /* ───────────── countdown ───────────── */
 
-/** "2д 03ч 14м 09с" until endDate endTime in the campaign zone; endedText afterwards. Ticks while running. */
+/** "2d 03h 14m 09s" until endDate endTime in the campaign zone; endedText afterwards. Ticks while running. */
 export function CountdownContent({
   node,
   palette,
